@@ -1,0 +1,16 @@
+{{ define "main" }}
+<header class="page-header-box">
+  <h1>{{ .Title }}</h1>
+  <p class="page-header-sub">{{ with .Description }}{{ . }} · {{ end }}共 {{ len (where site.RegularPages "Section" "posts") }} 篇文章</p>
+</header>
+
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $paginator := .Paginate $posts -}}
+<div class="post-grid">
+  {{- range $paginator.Pages }}
+    {{ partial "post-card.html" . }}
+  {{- end }}
+</div>
+
+{{ partial "pagination.html" $paginator }}
+{{ end }}

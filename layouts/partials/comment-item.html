@@ -1,0 +1,48 @@
+{{- $c := . -}}
+<li id="{{ $c.id }}" class="comment-item">
+  <div class="comment-row">
+    <div class="comment-avatar-wrap" style="background:#6772E5;">
+      {{- if $c.avatar -}}
+      <img src="{{ $c.avatar }}" alt="{{ $c.author }}" loading="lazy" data-fallback-name="{{ $c.author }}">
+      {{- else -}}
+      {{ substr $c.author 0 1 }}
+      {{- end -}}
+    </div>
+    <div class="comment-main">
+      <div class="comment-header">
+        <span class="comment-author">
+          {{- if $c.author_url -}}
+          <a href="{{ $c.author_url }}" target="_blank" rel="noopener noreferrer nofollow">{{ $c.author }}</a>
+          {{- else -}}
+          {{ $c.author }}
+          {{- end -}}
+        </span>
+        {{- if $c.is_author }}<span class="author-badge">博主</span>{{ end }}
+        <button type="button" class="comment-like-btn" data-like-key="comment-{{ $c.coid }}" data-base-count="{{ $c.likes | default 0 }}" title="点赞">
+          <span>♡</span><span class="like-count-val">{{ $c.likes | default 0 }}</span>
+        </button>
+      </div>
+      <div class="comment-time">
+        <a href="#{{ $c.id }}">{{ $c.date }}</a>
+      </div>
+      <div class="comment-body-text">
+        {{- if $c.reply_to }}<span style="color:var(--accent-info);font-weight:600;margin-right:4px;">{{ $c.reply_to }}</span>{{ end }}
+        {{- if $c.is_private -}}
+        <p class="comment-private-tip">🔒 该评论仅登录用户及评论双方可见</p>
+        {{- else -}}
+        {{ $c.content_html | safeHTML }}
+        {{- end -}}
+      </div>
+      <div class="comment-actions">
+        <button type="button" class="reply-btn" data-reply-id="{{ $c.id }}" data-reply-author="{{ $c.author }}">回复</button>
+      </div>
+    </div>
+  </div>
+  {{- with $c.children }}
+  <ul class="comment-children-list">
+    {{- range . }}
+      {{ partial "comment-item.html" . }}
+    {{- end }}
+  </ul>
+  {{- end }}
+</li>

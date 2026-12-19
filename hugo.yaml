@@ -1,4 +1,114 @@
-baseURL: https://felixmaker.github.io/
-languageCode: en-us
-title: Felixmaker's Computer Journey
-theme: PaperMod
+baseURL: "https://felixmaker.github.io/"
+languageCode: "zh-CN"
+defaultContentLanguage: "zh"
+title: "Felix 668"
+disablePathToLower: true
+hasCJKLanguage: true
+enableRobotsTXT: true
+summaryLength: 100
+
+pagination:
+  pagerSize: 8
+  path: "page"
+
+taxonomies:
+  category: "category"
+  tag: "tag"
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+    extensions:
+      passthrough:
+        enable: true
+        delimiters:
+          block:
+            - ["$$", "$$"]
+            - ["\\[", "\\]"]
+          inline:
+            - ["$", "$"]
+            - ["\\(", "\\)"]
+  highlight:
+    noClasses: false
+    codeFences: true
+    guessSyntax: false
+
+mediaTypes:
+  application/atom+xml:
+    suffixes:
+      - xml
+
+outputFormats:
+  RSS:
+    mediaType: "application/rss+xml"
+    baseName: "feed/index"
+    isPlainText: false
+    rel: "alternate"
+  ATOM:
+    mediaType: "application/atom+xml"
+    baseName: "feed/atom/index"
+    isPlainText: false
+    rel: "alternate"
+  SEARCHJSON:
+    mediaType: "application/json"
+    baseName: "search"
+    isPlainText: true
+  STATSJSON:
+    mediaType: "application/json"
+    baseName: "stats"
+    isPlainText: true
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - ATOM
+    - SEARCHJSON
+    - STATSJSON
+  section:
+    - HTML
+  taxonomy:
+    - HTML
+  term:
+    - HTML
+  page:
+    - HTML
+
+params:
+  description: "小学生菲利克斯目前的栖息地，以低成本的方式自问自答。"
+  subtitle: "小学生菲利克斯目前的栖息地，以低成本的方式自问自答。"
+  keywords: "felix,felix668,小学生菲利克斯"
+  author: "小学生菲利克斯"
+  bio: "小学生，睡眠与时间管理大师"
+  avatar: "/images/avatar.png"
+  favicon: "/images/avatar.png"
+  launchDate: "2023-04-27"
+  announcement: "开启博客精简计划，逐步删除学习类、推广类等原创性低的内容"
+  githubRepo: "https://github.com/felixmaker/felixmaker.github.io"
+  githubProfile: "https://github.com/felixmaker"
+  copyrightYear: "2026"
+
+  # 可选：启用 Giscus 实时评论（基于 GitHub Discussions）
+  # 开启步骤：
+  # 1. 在 GitHub 仓库 Settings -> Features 勾选 Discussions
+  # 2. 访问 https://giscus.app/zh-CN 获取 repoId 和 categoryId
+  # 3. 填入下方并设置 enabled: true
+  giscus:
+    enabled: false
+    repo: "felixmaker/felixmaker.github.io"
+    repoId: ""
+    category: "Announcements"
+    categoryId: ""
+    mapping: "pathname"
+    strict: "0"
+    reactionsEnabled: "1"
+    emitMetadata: "0"
+    inputPosition: "top"
+    lang: "zh-CN"
+
+menu:
+  main:
+    - name: "首页"
+      url: "/"
+      weight: 1

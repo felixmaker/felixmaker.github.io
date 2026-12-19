@@ -1,0 +1,91 @@
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $latestComments := site.Data.comments.latest | default slice -}}
+
+{{- /* Calendar heatmap: count daily posts + comments over last 10 months (~300 days) */ -}}
+{{- $dayCounts := newScratch -}}
+{{- range $posts -}}
+  {{- $d := .Date.Format "2006-01-02" -}}
+  {{- $cur := $dayCounts.Get $d | default 0 -}}
+  {{- $dayCounts.Set $d (add $cur 1) -}}
+{{- end -}}
+{{- range $latestComments -}}
+  {{- if and .datetime (ge (len .datetime) 10) -}}
+    {{- $d := substr .datetime 0 10 -}}
+    {{- $cur := $dayCounts.Get $d | default 0 -}}
+    {{- $dayCounts.Set $d (add $cur 1) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $endTime := now -}}
+{{- range first 1 $posts -}}
+  {{- if gt .Date.Unix $endTime.Unix -}}
+    {{- $endTime = .Date -}}
+  {{- end -}}
+{{- end -}}
+{{- $startDate := ($endTime.AddDate 0 0 -299).Format "2006-01-02" -}}
+{{- $endDate := $endTime.Format "2006-01-02" -}}
+
+{{- /* Monthly posts chart: last 12 months */ -}}
+{{- $monthCounts := newScratch -}}
+{{- range $posts -}}
+  {{- $m := .Date.Format "2006-01" -}}
+  {{- $monthCounts.Set $m (add ($monthCounts.Get $m | default 0) 1) -}}
+{{- end -}}
+{{- $postXAxis := slice -}}
+{{- $postSeries := slice -}}
+{{- $endMonth := time.AsTime (printf "%s-01" ($endTime.Format "2006-01")) -}}
+{{- range $offset := seq 11 -1 0 -}}
+  {{- $mt := $endMonth.AddDate 0 (int (mul $offset -1)) 0 -}}
+  {{- $ms := $mt.Format "2006-01" -}}
+  {{- $postXAxis = $postXAxis | append $ms -}}
+  {{- $postSeries = $postSeries | append ($monthCounts.Get $ms | default 0) -}}
+{{- end -}}
+
+{{- $cntTut := len (where $posts "Params.category" "intersect" (slice "tutorial")) -}}
+{{- $cntPain := len (where $posts "Params.category" "intersect" (slice "pain")) -}}
+{{- $cntNote := len (where $posts "Params.category" "intersect" (slice "note")) -}}
+{{- $maxCat := math.Max (math.Max $cntTut $cntPain) (math.Max $cntNote 1) -}}
+
+{{- $tagNames := slice -}}
+{{- $tagVals := slice -}}
+{{- range first 10 site.Taxonomies.tag.ByCount -}}
+  {{- $tagNames = $tagNames | append .Page.Title -}}
+  {{- $tagVals = $tagVals | append .Count -}}
+{{- end -}}
+{
+  "post_calendar": {
+    "range": {{ slice $startDate $endDate | jsonify }},
+    "series": [
+      {{- range $i, $offset := seq 299 -1 0 -}}
+        {{- if gt $i 0 }},{{ end -}}
+        {{- $ds := ($endTime.AddDate 0 0 (int (mul $offset -1))).Format "2006-01-02" -}}
+        [{{ $ds | jsonify }},{{ $dayCounts.Get $ds | default 0 }}]
+      {{- end -}}
+    ]
+  },
+  "post_chart": {
+    "xAxis": {{ $postXAxis | jsonify }},
+    "series": {{ $postSeries | jsonify }}
+  },
+  "category_radar": {
+    "indicator": [
+      {"name": "教程", "max": {{ $maxCat }}},
+      {"name": "生活", "max": {{ $maxCat }}},
+      {"name": "记录", "max": {{ $maxCat }}}
+    ],
+    "series": [{{ $cntTut }}, {{ $cntPain }}, {{ $cntNote }}]
+  },
+  "categories_chart": {
+    "color": ["#6772e5", "#ff9e0f", "#fa755a"],
+    "indicator": [
+      {"name": "教程", "value": {{ $cntTut }}},
+      {"name": "生活", "value": {{ $cntPain }}},
+      {"name": "记录", "value": {{ $cntNote }}}
+    ],
+    "series": [{{ $cntTut }}, {{ $cntPain }}, {{ $cntNote }}]
+  },
+  "tags_chart": {
+    "indicator": {{ $tagNames | jsonify }},
+    "series": {{ $tagVals | jsonify }}
+  }
+}
