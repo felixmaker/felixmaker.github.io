@@ -1,0 +1,26 @@
+{{ define "main" }}
+{{- with site.Data.site_meta.announcement }}
+<div id="notice-banner" class="notice-banner" data-notice-key="v1">
+  <span class="notice-banner-text">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+    <span>{{ . }}</span>
+  </span>
+  <button type="button" id="notice-close-btn" class="notice-close" aria-label="关闭公告">&times;</button>
+</div>
+{{- end }}
+
+<header class="page-header-box">
+  <h1>{{ site.Title }}</h1>
+  <p class="page-header-sub">{{ site.Params.subtitle }}</p>
+</header>
+
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $paginator := .Paginate $posts -}}
+<div class="post-grid">
+  {{- range $paginator.Pages }}
+    {{ partial "post-card.html" . }}
+  {{- end }}
+</div>
+
+{{ partial "pagination.html" $paginator }}
+{{ end }}

@@ -1,0 +1,23 @@
+{{ define "main" }}
+<header class="page-header-box">
+  <h1>
+    {{- if eq .Kind "term" -}}
+      {{- if eq .Data.Singular "category" }}分类：{{ .Title }}{{ else }}标签：{{ .Title }}{{ end -}}
+    {{- else -}}
+      {{ .Title }}
+    {{- end -}}
+  </h1>
+  <p class="page-header-sub">
+    {{- with .Description }}{{ . }} · {{ end -}}共 {{ len .Pages }} 篇文章
+  </p>
+</header>
+
+{{- $paginator := .Paginate .Pages -}}
+<div class="post-grid">
+  {{- range $paginator.Pages }}
+    {{ partial "post-card.html" . }}
+  {{- end }}
+</div>
+
+{{ partial "pagination.html" $paginator }}
+{{ end }}

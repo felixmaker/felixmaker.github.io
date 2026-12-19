@@ -1,0 +1,18 @@
+{
+  "friends": [
+    {
+      "name": "胡拉图的后花园",
+      "url": "https://hulatu.com/",
+      "desc": "胡拉图的后花园"
+    }
+  ],
+  "announcement": "开启博客精简计划，逐步删除学习类、推广类等原创性低的内容",
+  "launch_date": "2023-04-27",
+  "cross_meta": {
+    "email": "1162850692#qq.com",
+    "qq": "1162850692",
+    "github": "https://github.com/felixmaker",
+    "about_me": "打工人，精修睡眠与时间管理学，曾立志成为一名计算机科学家，最近重拾写作的乐趣。",
+    "banner": "/images/cross-banner.jpg"
+  }
+}

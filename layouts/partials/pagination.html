@@ -1,0 +1,36 @@
+{{- $p := . -}}
+{{- if gt $p.TotalPages 1 -}}
+<nav class="pagination-nav" aria-label="分页导航">
+  <ul class="page-navigator">
+    {{- if $p.HasPrev }}
+    <li><a href="{{ $p.Prev.URL }}" aria-label="上一页">&lt;</a></li>
+    {{- end }}
+
+    {{- $cur := $p.PageNumber -}}
+    {{- $tot := $p.TotalPages -}}
+    {{- $showDotsLeft := false -}}
+    {{- $showDotsRight := false -}}
+
+    {{- range $p.Pagers -}}
+      {{- $n := .PageNumber -}}
+      {{- if or (eq $n 1) (eq $n $tot) (and (ge $n (sub $cur 2)) (le $n (add $cur 2))) -}}
+        {{- if eq $n $cur }}
+        <li><span class="current">{{ $n }}</span></li>
+        {{- else }}
+        <li><a href="{{ .URL }}">{{ $n }}</a></li>
+        {{- end }}
+      {{- else if and (lt $n (sub $cur 2)) (not $showDotsLeft) -}}
+        {{- $showDotsLeft = true -}}
+        <li><span class="ellipsis">...</span></li>
+      {{- else if and (gt $n (add $cur 2)) (not $showDotsRight) -}}
+        {{- $showDotsRight = true -}}
+        <li><span class="ellipsis">...</span></li>
+      {{- end -}}
+    {{- end -}}
+
+    {{- if $p.HasNext }}
+    <li><a href="{{ $p.Next.URL }}" aria-label="下一页">&gt;</a></li>
+    {{- end }}
+  </ul>
+</nav>
+{{- end -}}

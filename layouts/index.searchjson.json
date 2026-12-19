@@ -1,0 +1,61 @@
+{{- $items := slice -}}
+
+{{- range (where site.RegularPages "Section" "posts") -}}
+  {{- $catName := "" -}}
+  {{- with .Params.category -}}
+    {{- $s := index . 0 -}}
+    {{- if eq $s "tutorial" }}{{ $catName = "教程" }}
+    {{- else if eq $s "pain" }}{{ $catName = "生活" }}
+    {{- else if eq $s "note" }}{{ $catName = "记录" }}
+    {{- else }}{{ $catName = $s }}{{ end -}}
+  {{- end -}}
+  {{- $sum := .Plain | truncate 120 -}}
+  {{- with .Params.summary }}{{ $sum = . | plainify }}{{ end -}}
+  {{- $items = $items | append (dict
+    "type" "post"
+    "title" .Title
+    "url" .RelPermalink
+    "date" (.Date.Format "2006-01-02")
+    "category_name" $catName
+    "tags" (.Params.tag | default slice)
+    "summary" $sum
+    "content" (.Plain | truncate 1200)
+    "comments_count" (.Params.comments_count | default 0)
+  ) -}}
+{{- end -}}
+
+{{- range (where site.RegularPages "Type" "pages") -}}
+  {{- if ne .RelPermalink "/cross.html" -}}
+    {{- $sum := .Plain | truncate 120 -}}
+    {{- with .Params.summary }}{{ $sum = . | plainify }}{{ end -}}
+    {{- $items = $items | append (dict
+      "type" "page"
+      "title" .Title
+      "url" .RelPermalink
+      "date" (.Date.Format "2006-01-02")
+      "category_name" "页面"
+      "tags" slice
+      "summary" $sum
+      "content" (.Plain | truncate 1200)
+      "comments_count" (.Params.comments_count | default 0)
+    ) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- range (site.Data.cross.items | default slice) -}}
+  {{- $dt := "" -}}
+  {{- if and .datetime (ge (len .datetime) 10) }}{{ $dt = substr .datetime 0 10 }}{{ end -}}
+  {{- $items = $items | append (dict
+    "type" "cross"
+    "title" "时光机"
+    "url" (printf "/cross.html#%s" .id)
+    "date" $dt
+    "category_name" "时光机"
+    "tags" (.tags | default slice)
+    "summary" .raw_text
+    "content" .raw_text
+    "comments_count" 0
+  ) -}}
+{{- end -}}
+
+{{- $items | jsonify -}}
