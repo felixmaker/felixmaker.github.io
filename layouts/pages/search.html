@@ -1,10 +1,13 @@
 {{ define "main" }}
-<header class="page-header-box">
-  <h1>站内搜索</h1>
-  <p class="page-header-sub">支持搜索全部文章、独立页面与时光机动态（快捷键 Ctrl + K）</p>
+<header class="archive-heading-bar">
+  <div class="archive-kicker">全文检索</div>
+  <div class="archive-title-row">
+    <h1>站内搜索</h1>
+  </div>
+  <p class="archive-desc">检索全部文章、独立页面与时光机动态（快捷键 Ctrl + K）</p>
   <form id="full-search-form" class="search-page-form" action="/search/" method="get">
     <input id="full-search-input" name="s" type="search" class="form-input" placeholder="输入关键词搜索…" autocomplete="off" style="height:40px;">
-    <button type="submit" class="btn-submit-comment" style="border-radius:6px;white-space:nowrap;">搜索</button>
+    <button type="submit" class="btn-submit-comment" style="border-radius:var(--radius-sm);white-space:nowrap;">搜索</button>
   </form>
 </header>
 
@@ -14,6 +17,6 @@
   <button type="button" class="search-page-tab" data-type="cross">时光机</button>
 </div>
 
-<p id="full-search-count" style="font-size:13.5px;color:var(--text-muted);margin:0 0 12px;">请输入关键词开始搜索。</p>
+<p id="full-search-count" class="muted-note" style="margin:0 0 14px;">请输入关键词开始搜索。</p>
 <div id="full-search-results"></div>
 {{ end }}

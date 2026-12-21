@@ -1,12 +1,18 @@
 {{ define "main" }}
-<header class="page-header-box">
-  <h1>{{ .Title }}</h1>
-  <p class="page-header-sub">{{ with .Description }}{{ . }} · {{ end }}共 {{ len (where site.RegularPages "Section" "posts") }} 篇文章</p>
-</header>
-
 {{- $posts := where site.RegularPages "Section" "posts" -}}
 {{- $paginator := .Paginate $posts -}}
-<div class="post-grid">
+<header class="archive-heading-bar">
+  <div class="archive-kicker">作者专栏</div>
+  <div class="archive-title-row">
+    <h1>{{ .Title }}</h1>
+    <span class="stream-meta">共 {{ len $posts }} 篇</span>
+  </div>
+  {{- with .Description }}
+  <p class="archive-desc">{{ . }}</p>
+  {{- end }}
+</header>
+
+<div class="post-stream">
   {{- range $paginator.Pages }}
     {{ partial "post-card.html" . }}
   {{- end }}

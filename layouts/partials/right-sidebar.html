@@ -4,12 +4,11 @@
 {{- $latestCross := first 3 (site.Data.cross.items | default slice) -}}
 {{- $latestDate := "" -}}
 {{- range first 1 $allPosts }}{{ $latestDate = .Date.Format "2006-01-02T15:04:05+08:00" }}{{ end -}}
-{{- $palette := slice "#8C6239" "#4A6B5D" "#9A7B56" "#6B7A6E" "#7C5E49" -}}
 
 {{- if $latestCross }}
-<!-- Time Machine Preview -->
-<section class="sidebar-card">
-  <h3 class="sidebar-card-title">
+<!-- Time Machine Vertical Timeline Preview -->
+<section class="paper-widget">
+  <h3 class="paper-widget-title">
     <span>时光机</span>
     <a href="/cross.html" class="sidebar-more-link">全部 →</a>
   </h3>
@@ -25,127 +24,96 @@
 </section>
 {{- end }}
 
-<!-- 3-Tab Widget: Hot / Latest Comments / Random -->
-<section class="sidebar-card">
-  <div class="sidebar-tabs" role="tablist">
-    <button type="button" class="sidebar-tab-btn active" data-tab-target="tab-hot" title="热门文章" role="tab">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
-      <span>热门</span>
-    </button>
-    <button type="button" class="sidebar-tab-btn" data-tab-target="tab-comments" title="最新评论" role="tab">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      <span>评论</span>
-    </button>
-    <button type="button" class="sidebar-tab-btn" data-tab-target="tab-random" title="随机文章" role="tab">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
-      <span>随机</span>
-    </button>
+{{- if .IsPage }}
+<!-- Sticky TOC (on article pages, placed high for easy reading navigation) -->
+<section id="toc-card" class="paper-widget toc-sticky hidden">
+  <h3 class="paper-widget-title">文章目录</h3>
+  <div id="toc-container" class="toc-container"></div>
+</section>
+
+<!-- Article Tags -->
+<section class="paper-widget">
+  <h3 class="paper-widget-title">本文标签</h3>
+  <div class="paper-tag-list">
+    {{- with .Params.tag }}
+      {{- range . }}
+      <a href="/tag/{{ . }}/" class="paper-tag-chip">{{ . }}</a>
+      {{- end }}
+    {{- else }}
+      <span class="muted-note">暂无标签</span>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+<!-- Quiet Typographic Tabs: Popular / Comments / Random -->
+<section class="paper-widget">
+  <div class="paper-tab-bar" role="tablist">
+    <button type="button" class="sidebar-tab-btn active" data-tab-target="tab-hot" role="tab">精选</button>
+    <button type="button" class="sidebar-tab-btn" data-tab-target="tab-comments" role="tab">评论</button>
+    <button type="button" class="sidebar-tab-btn" data-tab-target="tab-random" role="tab">随览</button>
   </div>
 
   <div id="tab-hot" class="sidebar-tab-pane active">
-    <ul class="widget-post-list">
+    <ol class="ledger-rank-list">
       {{- range $i, $p := $hotPosts }}
-      {{- $bg := index $palette (mod $i (len $palette)) -}}
       <li>
-        <a href="{{ $p.RelPermalink }}" class="widget-thumb" style="background:{{ $bg }}">{{ substr $p.Title 0 1 }}</a>
-        <div class="widget-post-body">
-          <a href="{{ $p.RelPermalink }}" class="widget-post-title">{{ $p.Title }}</a>
-          <div class="widget-post-meta">评论数：{{ $p.Params.comments_count | default 0 }}</div>
+        <span class="rank-num">{{ printf "%02d" (add $i 1) }}</span>
+        <div class="rank-body">
+          <a href="{{ $p.RelPermalink }}" class="rank-title">{{ $p.Title }}</a>
+          <div class="rank-meta">{{ $p.Params.comments_count | default 0 }} 条评论</div>
         </div>
       </li>
       {{- end }}
-    </ul>
+    </ol>
   </div>
 
   <div id="tab-comments" class="sidebar-tab-pane">
-    <ul class="widget-post-list">
-      {{- range $i, $c := $latestComments }}
-      {{- $bg := index $palette (mod $i (len $palette)) -}}
-      <li>
-        <a href="{{ $c.post_url }}#{{ $c.id }}" class="widget-thumb" style="background:{{ $bg }}">
-          {{- if $c.avatar -}}
-          <img src="{{ $c.avatar }}" alt="{{ $c.author }}" data-fallback-name="{{ $c.author }}" style="width:100%;height:100%;object-fit:cover;">
-          {{- else -}}
-          {{ substr $c.author 0 1 }}
-          {{- end -}}
-        </a>
-        <div class="widget-post-body">
-          <a href="{{ $c.post_url }}#{{ $c.id }}" class="widget-post-title"><strong>{{ $c.author }}</strong>：{{ $c.content_html | plainify | truncate 42 }}</a>
-          <div class="widget-post-meta">{{ $c.post_title | truncate 18 }}</div>
+    <ol class="ledger-rank-list">
+      {{- range $c := $latestComments }}
+      <li class="rank-comment-item">
+        <div class="rank-body">
+          <a href="{{ $c.post_url }}#{{ $c.id }}" class="rank-title"><strong>{{ $c.author }}</strong>：{{ $c.content_html | plainify | truncate 40 }}</a>
+          <div class="rank-meta">{{ $c.post_title | truncate 20 }}</div>
         </div>
       </li>
       {{- end }}
-    </ul>
+    </ol>
   </div>
 
   <div id="tab-random" class="sidebar-tab-pane">
-    <ul id="random-posts-list" class="widget-post-list">
+    <ol id="random-posts-list" class="ledger-rank-list">
       {{- range $i, $p := first 5 (shuffle $allPosts) }}
-      {{- $bg := index $palette (mod $i (len $palette)) -}}
       <li>
-        <a href="{{ $p.RelPermalink }}" class="widget-thumb" style="background:{{ $bg }}">{{ substr $p.Title 0 1 }}</a>
-        <div class="widget-post-body">
-          <a href="{{ $p.RelPermalink }}" class="widget-post-title">{{ $p.Title }}</a>
-          <div class="widget-post-meta">评论数：{{ $p.Params.comments_count | default 0 }}</div>
+        <span class="rank-num">{{ printf "%02d" (add $i 1) }}</span>
+        <div class="rank-body">
+          <a href="{{ $p.RelPermalink }}" class="rank-title">{{ $p.Title }}</a>
+          <div class="rank-meta">{{ $p.Params.comments_count | default 0 }} 条评论</div>
         </div>
       </li>
       {{- end }}
-    </ul>
-    <button type="button" id="shuffle-random-btn" class="shuffle-btn">↻ 换一批随机文章</button>
+    </ol>
+    <button type="button" id="shuffle-random-btn" class="shuffle-btn">↻ 换一批文章</button>
   </div>
 </section>
 
-<!-- Blog Info -->
-<section class="sidebar-card">
-  <h3 class="sidebar-card-title">藏书与统计</h3>
-  <ul class="blog-info-list">
-    <li>
-      <span class="blog-info-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>文章数目</span>
-      <span class="blog-info-badge">{{ len $allPosts }}</span>
-    </li>
-    <li>
-      <span class="blog-info-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>评论数目</span>
-      <span class="blog-info-badge">{{ site.Data.comments.total_count | default 0 }}</span>
-    </li>
-    <li>
-      <span class="blog-info-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>运行天数</span>
-      <span id="blog-running-days" class="blog-info-badge" data-launch="{{ site.Params.launchDate }}">--</span>
-    </li>
-    <li>
-      <span class="blog-info-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>最后活动</span>
-      <span id="blog-last-activity" class="blog-info-badge" data-latest="{{ $latestDate }}">--</span>
-    </li>
-  </ul>
+<!-- Editorial Stats Ledger -->
+<section class="paper-widget">
+  <h3 class="paper-widget-title">藏书与统计</h3>
+  <dl class="stats-ledger">
+    <div class="stats-ledger-row"><dt>文章总数</dt><dd>{{ len $allPosts }} 篇</dd></div>
+    <div class="stats-ledger-row"><dt>历史评论</dt><dd>{{ site.Data.comments.total_count | default 0 }} 条</dd></div>
+    <div class="stats-ledger-row"><dt>运行时间</dt><dd id="blog-running-days" data-launch="{{ site.Params.launchDate }}">--</dd></div>
+    <div class="stats-ledger-row"><dt>最后活动</dt><dd id="blog-last-activity" data-latest="{{ $latestDate }}">--</dd></div>
+  </dl>
 </section>
 
-<!-- Tag Cloud -->
-<section class="sidebar-card">
-  <h3 class="sidebar-card-title">索引标签</h3>
-  <div class="tag-cloud">
+<!-- Index Tags -->
+<section class="paper-widget">
+  <h3 class="paper-widget-title">索引标签</h3>
+  <div class="paper-tag-list">
     {{- range site.Taxonomies.tag.ByCount }}
-    <a href="{{ .Page.RelPermalink }}" class="tag-pill">{{ .Page.Title }} <span class="tag-count">{{ .Count }}</span></a>
+    <a href="{{ .Page.RelPermalink }}" class="paper-tag-chip">{{ .Page.Title }} <span class="tag-count">{{ .Count }}</span></a>
     {{- end }}
   </div>
 </section>
-
-{{- if .IsPage }}
-<!-- Article Tags -->
-<section class="sidebar-card">
-  <h3 class="sidebar-card-title">文章标签</h3>
-  <div class="tag-cloud">
-    {{- with .Params.tag }}
-      {{- range . }}
-      <a href="/tag/{{ . }}/" class="tag-pill">{{ . }}</a>
-      {{- end }}
-    {{- else }}
-      <span style="font-size:13px;color:var(--text-light);">暂无标签</span>
-    {{- end }}
-  </div>
-</section>
-
-<!-- Sticky TOC (Populated via JS) -->
-<section id="toc-card" class="sidebar-card toc-sticky hidden">
-  <h3 class="sidebar-card-title">文章目录</h3>
-  <div id="toc-container" class="toc-container"></div>
-</section>
-{{- end }}

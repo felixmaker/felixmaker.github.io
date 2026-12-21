@@ -9,109 +9,92 @@
   {{- else }}{{ $catName = $catSlug }}{{ end -}}
 {{- end -}}
 
-<article data-source-path="{{ with .File }}content/{{ .Path }}{{ end }}" data-section="{{ .Section }}" data-post-title="{{ .Title }}">
-  <header class="article-header-card">
-    <h1 class="article-title">
-      <span>{{ .Title }}</span>
-      <span class="article-title-actions">
-        <button type="button" id="btn-font-size" class="title-action-btn" title="点击改变文章字体大小" aria-label="改变字号">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
-        </button>
-        <button type="button" id="btn-speech" class="title-action-btn" title="朗读文章" aria-label="朗读文章">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
-        </button>
-        <button type="button" id="btn-read-mode" class="title-action-btn" title="阅读模式" aria-label="阅读模式">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-        </button>
-        <button type="button" id="btn-admin-edit-post" class="title-action-btn admin-only admin-action-pill" title="在线编辑本文" aria-label="在线编辑本文">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-          <span>编辑</span>
-        </button>
-        {{- if eq .Section "posts" }}
-        <button type="button" id="btn-admin-delete-post" class="title-action-btn admin-only admin-action-pill admin-danger" title="删除本文" aria-label="删除本文">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
-          <span>删除</span>
-        </button>
-        {{- end }}
-      </span>
-    </h1>
-    <ul class="article-meta">
-      <li>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        <a href="/author/1/">{{ with .Params.author }}{{ . }}{{ else }}{{ site.Params.author }}{{ end }}</a>
-      </li>
-      <li>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006 年 01 月 02 日" }}</time>
-      </li>
-      {{- if .Params.views }}
-      <li>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-        <span>{{ .Params.views }} 次浏览</span>
-      </li>
-      {{- end }}
-      <li>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <a href="#comments">{{ $cc := .Params.comments_count | default 0 }}{{ if gt $cc 0 }}{{ $cc }} 条评论{{ else }}暂无评论{{ end }}</a>
-      </li>
-      <li>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-        <span>{{ .WordCount }} 字数</span>
-      </li>
-      {{- if $catName }}
-      <li>
-        <a href="/category/{{ $catSlug }}/"># {{ $catName }}</a>
-      </li>
-      {{- end }}
-    </ul>
-  </header>
-
-  <nav class="breadcrumb-bar" aria-label="面包屑导航">
-    <div class="breadcrumb-links">
+<article class="essay-article" data-source-path="{{ with .File }}content/{{ .Path }}{{ end }}" data-section="{{ .Section }}" data-post-title="{{ .Title }}">
+  <!-- Essay Masthead directly on Paper Canvas -->
+  <header class="essay-header">
+    <nav class="essay-breadcrumb" aria-label="面包屑导航">
       <a href="/">首页</a>
       {{- if $catName }}
       <span>/</span>
-      <a href="/category/{{ $catSlug }}/">{{ $catName }}</a>
+      <a href="/category/{{ $catSlug }}/" class="{{ if eq $catSlug "tutorial" }}is-sage{{ else }}is-accent{{ end }}">{{ $catName }}</a>
       {{- end }}
       <span>/</span>
       <span>正文</span>
-    </div>
-    <div class="share-group">
-      <span>分享到：</span>
-      <button type="button" class="share-btn" data-share="copy">复制链接</button>
-      <button type="button" class="share-btn" data-share="weibo">微博</button>
-      <button type="button" class="share-btn" data-share="qzone">QQ空间</button>
-    </div>
-  </nav>
+    </nav>
 
-  <div class="article-card">
+    <h1 class="essay-title">{{ .Title }}</h1>
+
+    <div class="essay-meta-bar">
+      <ul class="essay-meta-list">
+        <li><a href="/author/1/">{{ with .Params.author }}{{ . }}{{ else }}{{ site.Params.author }}{{ end }}</a></li>
+        <li class="meta-dot">·</li>
+        <li><time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006 年 01 月 02 日" }}</time></li>
+        <li class="meta-dot">·</li>
+        <li>{{ .WordCount }} 字</li>
+        {{- if .Params.views }}
+        <li class="meta-dot">·</li>
+        <li>{{ .Params.views }} 阅读</li>
+        {{- end }}
+        <li class="meta-dot">·</li>
+        <li><a href="#comments">{{ $cc := .Params.comments_count | default 0 }}{{ if gt $cc 0 }}{{ $cc }} 评论{{ else }}暂无评论{{ end }}</a></li>
+      </ul>
+
+      <div class="essay-reader-tools">
+        <button type="button" id="btn-font-size" class="reader-tool-btn" title="切换字号" aria-label="切换字号">字号</button>
+        <button type="button" id="btn-speech" class="reader-tool-btn" title="朗读文章" aria-label="朗读文章">朗读</button>
+        <button type="button" id="btn-read-mode" class="reader-tool-btn" title="沉浸阅读模式" aria-label="阅读模式">阅读</button>
+        <button type="button" id="btn-admin-edit-post" class="reader-tool-btn admin-only" title="在线编辑本文">编辑</button>
+        {{- if eq .Section "posts" }}
+        <button type="button" id="btn-admin-delete-post" class="reader-tool-btn admin-only admin-danger" title="删除本文">删除</button>
+        {{- end }}
+      </div>
+    </div>
+  </header>
+
+  <!-- Spacious Paper Reading Sheet -->
+  <div class="essay-sheet">
     <div id="post-content" class="entry-content">
       {{ .Content }}
     </div>
 
-    <div class="article-foot-meta">
-      <span>最后修改：{{ with .Lastmod }}{{ .Format "2006 年 01 月 02 日" }}{{ else }}{{ .Date.Format "2006 年 01 月 02 日" }}{{ end }}</span>
-      <span>© 允许规范转载</span>
+    <div class="essay-colophon">
+      <div class="essay-colophon-meta">
+        <span>最后修订：{{ with .Lastmod }}{{ .Format "2006 年 01 月 02 日" }}{{ else }}{{ .Date.Format "2006 年 01 月 02 日" }}{{ end }}</span>
+        <span class="meta-dot">·</span>
+        <span>© 允许规范转载</span>
+      </div>
+      <div class="share-group">
+        <button type="button" class="share-link-btn" data-share="copy">复制链接</button>
+        <button type="button" class="share-link-btn" data-share="weibo">微博</button>
+        <button type="button" class="share-link-btn" data-share="qzone">QQ空间</button>
+      </div>
     </div>
 
     <div class="like-section">
-      <button type="button" id="star_post" class="like-btn" data-like-key="post-{{ .Params.cid | default .RelPermalink }}" data-base-count="{{ .Params.likes | default 0 }}">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
-        <span>赞 <span class="like-count-val">{{ .Params.likes | default 0 }}</span></span>
+      <button type="button" id="star_post" class="seal-like-btn" data-like-key="post-{{ .Params.cid | default .RelPermalink }}" data-base-count="{{ .Params.likes | default 0 }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+        <span>赞 · <span class="like-count-val">{{ .Params.likes | default 0 }}</span></span>
       </button>
-      <div class="like-tip">如果觉得我的文章对你有用，请随意赞赏点赞</div>
+      <div class="like-tip">若本文对你有所启发，欢迎点个赞</div>
     </div>
   </div>
 
   {{- if eq .Section "posts" }}
-  <nav class="post-pager" aria-label="文章翻页">
+  <!-- Book-style Prev / Next with Real Titles -->
+  <nav class="book-pager" aria-label="文章翻页">
     {{- with .NextInSection }}
-    <a href="{{ .RelPermalink }}" class="pager-pill" title="{{ .Title }}">← 上一篇</a>
+    <a href="{{ .RelPermalink }}" class="book-pager-item">
+      <span class="book-pager-label">← 上一篇</span>
+      <span class="book-pager-title">{{ .Title }}</span>
+    </a>
     {{- else }}
-    <span></span>
+    <div></div>
     {{- end }}
     {{- with .PrevInSection }}
-    <a href="{{ .RelPermalink }}" class="pager-pill pager-pill-next" title="{{ .Title }}">下一篇 →</a>
+    <a href="{{ .RelPermalink }}" class="book-pager-item is-next">
+      <span class="book-pager-label">下一篇 →</span>
+      <span class="book-pager-title">{{ .Title }}</span>
+    </a>
     {{- end }}
   </nav>
   {{- end }}

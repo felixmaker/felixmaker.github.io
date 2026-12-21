@@ -29,7 +29,7 @@
     })();
   </script>
   <link id="hljs-theme" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github.min.css">
-  <link rel="stylesheet" href="/assets/css/style.css?v=2">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
   {{- if .Params.math }}
   <script>
     window.MathJax = {
@@ -64,111 +64,175 @@
 {{- $catPain := len (where (where site.RegularPages "Section" "posts") "Params.category" "intersect" (slice "pain")) -}}
 {{- $catNote := len (where (where site.RegularPages "Section" "posts") "Params.category" "intersect" (slice "note")) -}}
 
-<div class="app-shell">
-  <!-- Header -->
-  <header id="header" class="site-header">
-    <div class="header-left">
-      <button type="button" id="mobile-menu-btn" class="header-icon-btn mobile-menu-btn" aria-label="展开导航菜单">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      </button>
+<div class="editorial-shell">
+  <!-- Single Serene Editorial Masthead -->
+  <header id="header" class="masthead">
+    <div class="masthead-inner">
+      <div class="masthead-brand-group">
+        <button type="button" id="mobile-menu-btn" class="masthead-icon-btn mobile-menu-btn" aria-label="展开导航菜单">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="masthead-brand">
+          <a href="/" class="brand-wordmark">{{ site.Title }}</a>
+          <span class="brand-tagline">{{ site.Params.bio }} · 自问自答</span>
+        </div>
+      </div>
 
-      <a href="/" class="brand-link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg>
-        <span>{{ site.Title }}</span>
-      </a>
+      <!-- Inline Navigation inside Masthead (Dock Mode) -->
+      <nav id="aside" class="masthead-nav" aria-label="主导航">
+        <div class="nav-profile">
+          <a href="/cross.html">
+            <img src="{{ site.Params.avatar }}" alt="{{ site.Params.author }}" class="nav-avatar">
+          </a>
+          <div class="nav-profile-text">
+            <div class="nav-profile-name">{{ site.Params.author }}</div>
+            <div class="nav-profile-bio">{{ site.Params.bio }}</div>
+            <div id="nav-greeting" class="nav-profile-greeting">永远年轻，永远热泪盈眶</div>
+          </div>
+        </div>
 
-      <button type="button" id="statistic-pane-btn" class="header-icon-btn" title="博客统计图表" aria-label="博客统计图表">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
-      </button>
+        <ul class="nav-list">
+          <li class="nav-item{{ if .IsHome }} active{{ end }}">
+            <a href="/" class="nav-link"><span class="nav-text">首页</span></a>
+          </li>
 
-      <div class="header-search">
-        <form id="search-form" role="search" action="/search/" method="get">
-          <div class="header-search-wrap">
-            <input id="search-input" name="s" type="search" autocomplete="off" placeholder="搜索（Ctrl + K）" aria-label="站内搜索">
-            <button type="submit" class="header-search-submit" aria-label="搜索">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <li class="nav-item has-sub{{ if eq .Section "category" }} active{{ end }}">
+            <button type="button" class="nav-link">
+              <span class="nav-text">分类</span>
+              <span class="nav-caret">▾</span>
             </button>
-          </div>
-        </form>
-        <div id="search-dropdown" class="search-dropdown hidden">
-          <div class="search-drop-tabs">
-            <button type="button" class="search-drop-tab active" data-type="post">文章</button>
-            <button type="button" class="search-drop-tab" data-type="cross">时光机</button>
-          </div>
-          <ul id="search-drop-list" class="search-drop-list"></ul>
-          <div class="search-drop-footer">
-            <a id="search-drop-more" href="/search/">前往完整搜索页 →</a>
+            <ul class="nav-sub">
+              <li><a href="/category/tutorial/"><span>教程</span><span class="nav-badge">{{ $catTut }}</span></a></li>
+              <li><a href="/category/pain/"><span>生活</span><span class="nav-badge">{{ $catPain }}</span></a></li>
+              <li><a href="/category/note/"><span>记录</span><span class="nav-badge">{{ $catNote }}</span></a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item{{ if eq .RelPermalink "/cross.html" }} active{{ end }}">
+            <a href="/cross.html" class="nav-link"><span class="nav-text">时光机</span></a>
+          </li>
+
+          <li class="nav-item has-sub{{ if or (eq .RelPermalink "/todo.html") (eq .RelPermalink "/code.html") (eq .RelPermalink "/about.html") }} active{{ end }}">
+            <button type="button" class="nav-link">
+              <span class="nav-text">页面</span>
+              <span class="nav-caret">▾</span>
+            </button>
+            <ul class="nav-sub">
+              <li><a href="/todo.html"><span>任务清单</span></a></li>
+              <li><a href="/code.html"><span>编程技术链</span></a></li>
+              <li><a href="/about.html"><span>关于</span></a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item has-sub">
+            <button type="button" class="nav-link">
+              <span class="nav-text">友链</span>
+              <span class="nav-caret">▾</span>
+            </button>
+            <ul class="nav-sub">
+              {{- range site.Data.site_meta.friends }}
+              <li><a href="{{ .url }}" target="_blank" rel="noopener" title="{{ .desc }}"><span>{{ .name }}</span></a></li>
+              {{- end }}
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Right Utility Cluster -->
+      <div class="masthead-tools">
+        <div class="header-search">
+          <form id="search-form" role="search" action="/search/" method="get">
+            <div class="header-search-wrap">
+              <svg class="search-lead-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="search-input" name="s" type="search" autocomplete="off" placeholder="搜索…" aria-label="站内搜索">
+              <kbd class="search-kbd">⌘K</kbd>
+            </div>
+          </form>
+          <div id="search-dropdown" class="search-dropdown hidden">
+            <div class="search-drop-tabs">
+              <button type="button" class="search-drop-tab active" data-type="post">文章</button>
+              <button type="button" class="search-drop-tab" data-type="cross">时光机</button>
+            </div>
+            <ul id="search-drop-list" class="search-drop-list"></ul>
+            <div class="search-drop-footer">
+              <a id="search-drop-more" href="/search/">前往完整搜索页 →</a>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
 
-    <div class="header-right">
-      <!-- Time Machine Dropdown -->
-      <div class="popover-anchor">
-        <button type="button" id="tm-popover-btn" class="header-icon-btn" data-popover-target="tm-popover" data-latest-ts="{{ $latestCrossTs }}" title="时光机" aria-label="时光机">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          <span id="tm-new-badge" class="badge-new">新</span>
+        <button type="button" id="statistic-pane-btn" class="masthead-icon-btn" title="博客统计图表" aria-label="博客统计图表">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
         </button>
-        <div id="tm-popover" class="header-popover hidden">
-          <div class="popover-head">
-            <span>时光机</span>
-            <a href="/cross.html">查看全部 ({{ len $crossItems }}) →</a>
+
+        <button type="button" id="quick-theme-btn" class="masthead-icon-btn" title="切换浅色 / 深色模式" aria-label="切换浅色或深色模式">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <!-- Time Machine Quick Popover -->
+        <div class="popover-anchor">
+          <button type="button" id="tm-popover-btn" class="masthead-icon-btn" data-popover-target="tm-popover" data-latest-ts="{{ $latestCrossTs }}" title="最新动态" aria-label="最新动态">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span id="tm-new-badge" class="tm-dot"></span>
+          </button>
+          <div id="tm-popover" class="header-popover hidden">
+            <div class="popover-head">
+              <span>时光机</span>
+              <a href="/cross.html">查看全部 ({{ len $crossItems }}) →</a>
+            </div>
+            <ul class="tm-mini-list">
+              {{- range $latestCross }}
+              <li>
+                {{- $cleanMini := replaceRE `<img[^>]*>` " [图片]" .raw_text | plainify | strings.TrimSpace -}}
+                <div class="tm-mini-text">{{ $cleanMini | truncate 85 }}</div>
+                <div class="tm-mini-time">{{ .date }}</div>
+              </li>
+              {{- end }}
+            </ul>
           </div>
-          <ul class="tm-mini-list">
-            {{- range $latestCross }}
-            <li>
-              {{- $cleanMini := replaceRE `<img[^>]*>` " [图片]" .raw_text | plainify | strings.TrimSpace -}}
-              <div class="tm-mini-text">{{ $cleanMini | truncate 85 }}</div>
-              <div class="tm-mini-time">{{ .date }}</div>
-            </li>
-            {{- end }}
-          </ul>
         </div>
-      </div>
 
-      <!-- Admin Login / Info Dropdown -->
-      <div class="popover-anchor">
-        <button type="button" id="admin-popover-btn" class="header-icon-btn" data-popover-target="info-popover" title="博主登录与管理" aria-label="博主登录与管理">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L21 2"/><path d="M16 7l3 3"/><path d="M19 4l2 2"/></svg>
-          <span id="admin-online-dot" class="admin-online-dot admin-only" aria-label="已登录"></span>
-        </button>
-        <div id="info-popover" class="header-popover hidden">
-          <!-- Logged-out View -->
-          <div id="admin-login-view" class="guest-only">
-            <div class="popover-head">
-              <span>博主登录（GitHub Token）</span>
+        <!-- Admin Login / Info Dropdown -->
+        <div class="popover-anchor">
+          <button type="button" id="admin-popover-btn" class="masthead-icon-btn" data-popover-target="info-popover" title="博主登录与管理" aria-label="博主登录与管理">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L21 2"/><path d="M16 7l3 3"/><path d="M19 4l2 2"/></svg>
+            <span id="admin-online-dot" class="admin-online-dot admin-only" aria-label="已登录"></span>
+          </button>
+          <div id="info-popover" class="header-popover hidden">
+            <!-- Logged-out View -->
+            <div id="admin-login-view" class="guest-only">
+              <div class="popover-head"><span>博主登录（GitHub Token）</span></div>
+              <form id="admin-login-form" class="admin-login-form">
+                <p class="admin-login-tip">使用具备 <code>Contents: Read &amp; write</code> 权限的 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Fine-grained Token</a> 登录，解锁在线发文、编辑文章、发说说、管理公告友链等功能。Token 仅保存在浏览器本地。</p>
+                <input id="admin-token-input" type="password" class="form-input" placeholder="粘贴 GitHub Token (github_pat_...)" autocomplete="off" required>
+                <button type="submit" id="admin-login-submit" class="btn-submit-comment" style="width:100%;margin-top:8px;">登录</button>
+              </form>
+              <ul class="quick-menu-list" style="border-top:1px solid var(--border-color);">
+                <li><a href="{{ site.Params.githubRepo }}" target="_blank" rel="noopener"><span>GitHub 仓库源码</span></a></li>
+                <li><a href="/search/"><span>全文搜索页面</span></a></li>
+                <li><a href="/feed/" target="_blank"><span>RSS 2.0 订阅</span></a></li>
+                <li><a href="/feed/atom/" target="_blank"><span>Atom 1.0 订阅</span></a></li>
+              </ul>
             </div>
-            <form id="admin-login-form" class="admin-login-form">
-              <p class="admin-login-tip">使用具备 <code>Contents: Read &amp; write</code> 权限的 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Fine-grained Token</a> 登录，解锁在线发文、编辑文章、发说说、管理公告友链等功能。Token 仅保存在浏览器本地。</p>
-              <input id="admin-token-input" type="password" class="form-input" placeholder="粘贴 GitHub Token (github_pat_...)" autocomplete="off" required>
-              <button type="submit" id="admin-login-submit" class="btn-submit-comment" style="width:100%;margin-top:8px;">登录</button>
-            </form>
-            <ul class="quick-menu-list" style="border-top:1px solid var(--border-color);">
-              <li><a href="{{ site.Params.githubRepo }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>GitHub 仓库源码</span></a></li>
-              <li><a href="/search/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>全文搜索页面</span></a></li>
-              <li><a href="/feed/" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg><span>RSS 2.0 订阅</span></a></li>
-              <li><a href="/feed/atom/" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg><span>Atom 1.0 订阅</span></a></li>
-            </ul>
-          </div>
 
-          <!-- Logged-in Admin View -->
-          <div id="admin-logged-in-view" class="admin-only-block">
-            <div class="popover-head">
-              <span id="admin-user-label">已登录</span>
-              <span style="font-size:11px;color:var(--accent-success);font-weight:600;">● 管理模式</span>
-            </div>
-            <ul class="quick-menu-list">
-              <li><button type="button" id="btn-open-new-post" class="quick-menu-btn"><span>✍️</span><span>撰写新文章</span></button></li>
-              <li><button type="button" id="btn-open-new-cross" class="quick-menu-btn"><span>💬</span><span>发表时光机说说</span></button></li>
-              <li><button type="button" id="btn-open-site-meta" class="quick-menu-btn"><span>⚙️</span><span>公告与友链管理</span></button></li>
-              <li><a href="{{ site.Params.githubRepo }}/actions" target="_blank" rel="noopener"><span>🚀</span><span>查看部署进度</span></a></li>
-              <li><a href="{{ site.Params.githubRepo }}" target="_blank" rel="noopener"><span>📦</span><span>GitHub 仓库</span></a></li>
-              <li><a href="/feed/" target="_blank"><span>📡</span><span>RSS / Atom 订阅</span></a></li>
-            </ul>
-            <div class="quick-menu-note" style="display:flex;justify-content:space-between;align-items:center;">
-              <span>Token 仅存本地</span>
-              <button type="button" id="btn-admin-logout" class="btn-reset-settings">退出登录</button>
+            <!-- Logged-in Admin View -->
+            <div id="admin-logged-in-view" class="admin-only-block">
+              <div class="popover-head">
+                <span id="admin-user-label">已登录</span>
+                <span style="font-size:11px;color:var(--accent-success);font-weight:600;">● 管理模式</span>
+              </div>
+              <ul class="quick-menu-list">
+                <li><button type="button" id="btn-open-new-post" class="quick-menu-btn"><span>✍️</span><span>撰写新文章</span></button></li>
+                <li><button type="button" id="btn-open-new-cross" class="quick-menu-btn"><span>💬</span><span>发表时光机说说</span></button></li>
+                <li><button type="button" id="btn-open-site-meta" class="quick-menu-btn"><span>⚙️</span><span>公告与友链管理</span></button></li>
+                <li><a href="{{ site.Params.githubRepo }}/actions" target="_blank" rel="noopener"><span>🚀</span><span>查看部署进度</span></a></li>
+                <li><a href="{{ site.Params.githubRepo }}" target="_blank" rel="noopener"><span>📦</span><span>GitHub 仓库</span></a></li>
+                <li><a href="/feed/" target="_blank"><span>📡</span><span>RSS / Atom 订阅</span></a></li>
+              </ul>
+              <div class="quick-menu-note" style="display:flex;justify-content:space-between;align-items:center;">
+                <span>Token 仅存本地</span>
+                <button type="button" id="btn-admin-logout" class="btn-reset-settings">退出登录</button>
+              </div>
             </div>
           </div>
         </div>
@@ -178,160 +242,101 @@
 
   <!-- Statistics Drawer (ECharts 5) -->
   <section id="stats-drawer" class="stats-drawer hidden" aria-label="博客统计图表">
-    <div class="stats-drawer-header">
-      <div class="stats-drawer-title">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
-        <span>博客数据统计</span>
+    <div class="stats-drawer-inner">
+      <div class="stats-drawer-header">
+        <div class="stats-drawer-title">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+          <span>博客数据统计</span>
+        </div>
+        <button type="button" id="stats-close-btn" class="stats-close-btn" aria-label="关闭统计面板">&times;</button>
       </div>
-      <button type="button" id="stats-close-btn" class="stats-close-btn" aria-label="关闭统计面板">&times;</button>
-    </div>
-    <div class="stats-grid-row stats-row-top">
-      <div class="stat-card">
-        <h3 class="stat-card-title">动态日历</h3>
-        <p class="stat-card-sub">统计近 10 个月的文章发布与评论互动数目</p>
-        <div id="post-calendar" class="chart-box chart-box-calendar">Loading...</div>
+      <div class="stats-grid-row stats-row-top">
+        <div class="stat-card">
+          <h3 class="stat-card-title">动态日历</h3>
+          <p class="stat-card-sub">统计近 10 个月的文章发布与评论互动数目</p>
+          <div id="post-calendar" class="chart-box chart-box-calendar">Loading...</div>
+        </div>
+        <div class="stat-card">
+          <h3 class="stat-card-title">分类雷达图</h3>
+          <p class="stat-card-sub">各主要分类文章分布</p>
+          <div id="category-radar" class="chart-box">Loading...</div>
+        </div>
       </div>
-      <div class="stat-card">
-        <h3 class="stat-card-title">分类雷达图</h3>
-        <p class="stat-card-sub">各主要分类文章分布</p>
-        <div id="category-radar" class="chart-box">Loading...</div>
-      </div>
-    </div>
-    <div class="stats-grid-row stats-row-bottom">
-      <div class="stat-card">
-        <h3 class="stat-card-title">发布统计图</h3>
-        <p class="stat-card-sub">近 12 个月发文趋势</p>
-        <div id="posts-chart" class="chart-box">Loading...</div>
-      </div>
-      <div class="stat-card">
-        <h3 class="stat-card-title">分类统计图</h3>
-        <p class="stat-card-sub">文章分类占比</p>
-        <div id="categories-chart" class="chart-box">Loading...</div>
-      </div>
-      <div class="stat-card">
-        <h3 class="stat-card-title">标签统计图</h3>
-        <p class="stat-card-sub">热门标签排行 Top 10</p>
-        <div id="tags-chart" class="chart-box">Loading...</div>
+      <div class="stats-grid-row stats-row-bottom">
+        <div class="stat-card">
+          <h3 class="stat-card-title">发布统计图</h3>
+          <p class="stat-card-sub">近 12 个月发文趋势</p>
+          <div id="posts-chart" class="chart-box">Loading...</div>
+        </div>
+        <div class="stat-card">
+          <h3 class="stat-card-title">分类统计图</h3>
+          <p class="stat-card-sub">文章分类占比</p>
+          <div id="categories-chart" class="chart-box">Loading...</div>
+        </div>
+        <div class="stat-card">
+          <h3 class="stat-card-title">标签统计图</h3>
+          <p class="stat-card-sub">热门标签排行 Top 10</p>
+          <div id="tags-chart" class="chart-box">Loading...</div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Body: Navigation + Content + Right Sidebar -->
-  <div class="app-body">
-    <nav id="aside" class="site-nav" aria-label="主导航">
-      <div class="nav-profile">
-        <a href="/cross.html">
-          <img src="{{ site.Params.avatar }}" alt="{{ site.Params.author }}" class="nav-avatar">
-        </a>
-        <div class="nav-profile-text">
-          <div class="nav-profile-name">{{ site.Params.author }}</div>
-          <div class="nav-profile-bio">{{ site.Params.bio }}</div>
-          <div id="nav-greeting" class="nav-profile-greeting">永远年轻，永远热泪盈眶</div>
-        </div>
-      </div>
-
-      <ul class="nav-list">
-        <li class="nav-section-label">导航</li>
-        <li class="nav-item{{ if .IsHome }} active{{ end }}">
-          <a href="/" class="nav-link">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
-            <span class="nav-text">首页</span>
-          </a>
-        </li>
-
-        <li class="nav-item has-sub{{ if eq .Section "category" }} active{{ end }}">
-          <button type="button" class="nav-link">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-            <span class="nav-text">分类</span>
-            <span class="nav-caret">▾</span>
-          </button>
-          <ul class="nav-sub">
-            <li><a href="/category/tutorial/"><span>教程</span><span class="nav-badge">{{ $catTut }}</span></a></li>
-            <li><a href="/category/pain/"><span>生活</span><span class="nav-badge">{{ $catPain }}</span></a></li>
-            <li><a href="/category/note/"><span>记录</span><span class="nav-badge">{{ $catNote }}</span></a></li>
-          </ul>
-        </li>
-
-        <li class="nav-item has-sub{{ if or (eq .RelPermalink "/todo.html") (eq .RelPermalink "/cross.html") (eq .RelPermalink "/code.html") (eq .RelPermalink "/about.html") }} active{{ end }}">
-          <button type="button" class="nav-link">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            <span class="nav-text">页面</span>
-            <span class="nav-caret">▾</span>
-          </button>
-          <ul class="nav-sub">
-            <li><a href="/todo.html"><span>任务清单</span></a></li>
-            <li><a href="/cross.html"><span>我的说说</span></a></li>
-            <li><a href="/code.html"><span>编程技术链</span></a></li>
-            <li><a href="/about.html"><span>关于</span></a></li>
-          </ul>
-        </li>
-
-        <li class="nav-item has-sub">
-          <button type="button" class="nav-link">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-            <span class="nav-text">友链</span>
-            <span class="nav-caret">▾</span>
-          </button>
-          <ul class="nav-sub">
-            {{- range site.Data.site_meta.friends }}
-            <li><a href="{{ .url }}" target="_blank" rel="noopener" title="{{ .desc }}"><span>{{ .name }}</span></a></li>
-            {{- end }}
-          </ul>
-        </li>
-      </ul>
-    </nav>
-
-    <div class="workspace-row">
-      <main class="main-column">
+  <!-- Seamless Editorial Workspace -->
+  <div class="editorial-body">
+    <div class="editorial-grid">
+      <main class="editorial-main">
         {{ block "main" . }}{{ end }}
       </main>
-      <aside class="right-sidebar" id="right-sidebar">
+      <aside class="editorial-aside" id="right-sidebar">
         {{ block "right_sidebar" . }}{{ partial "right-sidebar.html" . }}{{ end }}
       </aside>
     </div>
   </div>
 
-  <!-- Footer -->
-  <footer class="site-footer">
-    <span>&copy; {{ site.Params.copyrightYear }} {{ site.Title }} · All rights reserved.</span>
-    <div class="footer-right">
-      <a href="https://www.foreverblog.cn/" target="_blank" rel="noopener" title="十年之约" style="display:inline-flex;align-items:center;gap:4px;font-weight:600;">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/></svg>
-        <span>十年之约</span>
-      </a>
-      <a href="https://gohugo.io/" target="_blank" rel="noopener">Powered by Hugo</a>
-      <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>
+  <!-- Quiet Literary Colophon Footer -->
+  <footer class="colophon-footer">
+    <div class="colophon-inner">
+      <div class="colophon-left">
+        <span class="colophon-brand">{{ site.Title }}</span>
+        <span class="colophon-sep">·</span>
+        <span>&copy; {{ site.Params.copyrightYear }} All rights reserved.</span>
+      </div>
+      <div class="colophon-right">
+        <a href="https://www.foreverblog.cn/" target="_blank" rel="noopener" title="十年之约">十年之约</a>
+        <a href="/feed/" target="_blank">RSS</a>
+        <a href="/feed/atom/" target="_blank">Atom</a>
+        <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a>
+        <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>
+      </div>
     </div>
   </footer>
 </div>
 
-<!-- Floating Action Buttons -->
+<!-- Minimal Floating Controls -->
 <div class="floating-tools">
-  <button type="button" id="settings-toggle-btn" class="float-btn" title="主题与布局设置" aria-label="主题与布局设置">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+  <button type="button" id="settings-toggle-btn" class="float-btn" title="外观与阅读设置" aria-label="外观与阅读设置">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
   </button>
   <button type="button" id="scroll-top-btn" class="float-btn" title="回到顶部" aria-label="回到顶部">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
   </button>
 </div>
 
 <!-- Settings Drawer -->
 <div id="settings-drawer" class="settings-drawer hidden">
   <div class="settings-head">
-    <span>夜/日间模式与布局</span>
+    <span>阅读与排版设置</span>
     <button type="button" id="settings-reset-btn" class="btn-reset-settings">重置</button>
   </div>
   <div class="settings-body">
     <div class="dark-mode-pills">
-      <button type="button" data-dark-choice="light">浅色</button>
+      <button type="button" data-dark-choice="light">纸白浅色</button>
       <button type="button" data-dark-choice="auto">自动</button>
-      <button type="button" data-dark-choice="dark">深色</button>
+      <button type="button" data-dark-choice="dark">暖夜深色</button>
     </div>
-    <div class="setting-row"><span>固定头部</span><label class="switch"><input type="checkbox" data-setting="headerFix"><span class="slider"></span></label></div>
-    <div class="setting-row"><span>固定导航</span><label class="switch"><input type="checkbox" data-setting="asideFix"><span class="slider"></span></label></div>
-    <div class="setting-row"><span>折叠导航</span><label class="switch"><input type="checkbox" data-setting="asideFolded"><span class="slider"></span></label></div>
-    <div class="setting-row"><span>置顶导航</span><label class="switch"><input type="checkbox" data-setting="asideDock"><span class="slider"></span></label></div>
-    <div class="setting-row"><span>盒子模型</span><label class="switch"><input type="checkbox" data-setting="containerBox"><span class="slider"></span></label></div>
+    <div class="setting-row"><span>固定页头</span><label class="switch"><input type="checkbox" data-setting="headerFix"><span class="slider"></span></label></div>
+    <div class="setting-row"><span>居中版心</span><label class="switch"><input type="checkbox" data-setting="containerBox"><span class="slider"></span></label></div>
   </div>
 </div>
 
@@ -344,7 +349,7 @@
     avatar: {{ site.Params.avatar | default "/images/avatar.png" }}
   };
 </script>
-<script src="/assets/js/app.js?v=1"></script>
+<script src="/assets/js/app.js?v=3"></script>
 <script src="/assets/js/admin.js?v=1"></script>
 </body>
 </html>
