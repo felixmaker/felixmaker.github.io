@@ -86,6 +86,9 @@ params:
   launchDate: "2023-04-27"
   announcement: "开启博客精简计划，逐步删除学习类、推广类等原创性低的内容"
   githubRepo: "https://github.com/felixmaker/felixmaker.github.io"
+  githubOwner: "felixmaker"
+  githubRepoName: "felixmaker.github.io"
+  githubBranch: "main"
   githubProfile: "https://github.com/felixmaker"
   copyrightYear: "2026"
 
@@ -95,7 +98,7 @@ params:
   # 2. 访问 https://giscus.app/zh-CN 获取 repoId 和 categoryId
   # 3. 填入下方并设置 enabled: true
   giscus:
-    enabled: false
+    enabled: true
     repo: "felixmaker/felixmaker.github.io"
     repoId: "R_kgDOLK3UfA"
     category: "Announcements"

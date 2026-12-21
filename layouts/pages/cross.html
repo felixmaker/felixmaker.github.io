@@ -10,15 +10,30 @@
     </div>
     <div class="cross-stats">
       <div>
-        <span class="cross-stat-num">{{ len $items }}</span>
+        <span class="cross-stat-num" id="cross-total-count">{{ len $items }}</span>
         <span class="cross-stat-label">说说</span>
       </div>
       <div>
-        <span class="cross-stat-num">0</span>
+        <span class="cross-stat-num" id="cross-tag-count">0</span>
         <span class="cross-stat-label">标签</span>
       </div>
     </div>
   </div>
+</section>
+
+<!-- Admin Only: Publish New Time Machine Saying -->
+<section id="admin-cross-composer" class="admin-cross-composer admin-only-block">
+  <div class="admin-cross-composer-head">发表新鲜事</div>
+  <form id="admin-cross-form">
+    <textarea id="admin-cross-text" class="form-textarea" placeholder="记录此刻的想法……（支持 Markdown 图片或点击下方上传）" rows="3" required></textarea>
+    <div class="admin-cross-toolbar">
+      <input id="admin-cross-tags" type="text" class="form-input" placeholder="标签（逗号分隔，留空默认未分类）">
+      <input id="admin-cross-device" type="text" class="form-input" placeholder="设备标识，如 发自Web">
+      <input id="admin-cross-file" type="file" accept="image/*" class="hidden">
+      <button type="button" id="admin-cross-upload-btn" class="admin-sec-btn">📷 上传图片</button>
+      <button type="submit" id="admin-cross-submit" class="btn-submit-comment">发表新鲜事</button>
+    </div>
+  </form>
 </section>
 
 <div class="cross-filter-bar">
@@ -48,8 +63,12 @@
           <span class="like-count-val">{{ .likes | default 0 }}</span>
         </button>
         {{- with .device }}
-        <span>{{ . }}</span>
+        <span class="tm-device-label">{{ . }}</span>
         {{- end }}
+        <span class="tm-admin-actions admin-only">
+          <button type="button" class="tm-action-btn admin-cross-edit-btn" data-coid="{{ .coid }}">✏️ 编辑</button>
+          <button type="button" class="tm-action-btn admin-danger admin-cross-delete-btn" data-coid="{{ .coid }}">🗑 删除</button>
+        </span>
       </div>
       <div class="tm-reply-box hidden">
         <ul class="tm-replies-list"></ul>
@@ -99,7 +118,10 @@
 </section>
 
 <section class="sidebar-card">
-  <h3 class="sidebar-card-title">全部标签</h3>
+  <h3 class="sidebar-card-title">
+    <span>全部标签</span>
+    <button type="button" id="btn-admin-manage-cross-tags" class="admin-only admin-mini-btn">管理标签</button>
+  </h3>
   <button type="button" class="cross-tag-item active" data-tag="__all__">
     <span>全部</span>
     <span class="nav-badge">{{ len $items }}</span>
