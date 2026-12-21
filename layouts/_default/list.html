@@ -1,19 +1,23 @@
 {{ define "main" }}
-<header class="page-header-box">
-  <h1>
+{{- $paginator := .Paginate .Pages -}}
+<header class="archive-heading-bar">
+  <div class="archive-kicker">
     {{- if eq .Kind "term" -}}
-      {{- if eq .Data.Singular "category" }}分类：{{ .Title }}{{ else }}标签：{{ .Title }}{{ end -}}
+      {{- if eq .Data.Singular "category" }}分类归档{{ else }}标签索引{{ end -}}
     {{- else -}}
-      {{ .Title }}
+      文章归档
     {{- end -}}
-  </h1>
-  <p class="page-header-sub">
-    {{- with .Description }}{{ . }} · {{ end -}}共 {{ len .Pages }} 篇文章
-  </p>
+  </div>
+  <div class="archive-title-row">
+    <h1>{{ .Title }}</h1>
+    <span class="stream-meta">共 {{ len .Pages }} 篇</span>
+  </div>
+  {{- with .Description }}
+  <p class="archive-desc">{{ . }}</p>
+  {{- end }}
 </header>
 
-{{- $paginator := .Paginate .Pages -}}
-<div class="post-grid">
+<div class="post-stream">
   {{- range $paginator.Pages }}
     {{ partial "post-card.html" . }}
   {{- end }}

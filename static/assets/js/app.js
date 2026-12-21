@@ -219,6 +219,17 @@
       });
     }
 
+    const quickThemeBtn = document.getElementById("quick-theme-btn");
+    if (quickThemeBtn) {
+      quickThemeBtn.addEventListener("click", () => {
+        s = getSettings();
+        const currentlyDark = isDarkResolved(s.darkMode);
+        s.darkMode = currentlyDark ? "light" : "dark";
+        saveJSON(STORAGE_KEY_SETTINGS, s);
+        applySettings(s);
+      });
+    }
+
     if (window.matchMedia) {
       const mq = window.matchMedia("(prefers-color-scheme: dark)");
       mq.addEventListener?.("change", () => {
@@ -497,12 +508,12 @@
     const dark = document.documentElement.classList.contains("dark");
     const theme = dark ? "dark" : undefined;
     const bg = "transparent";
-    const textColor = dark ? "#D4D7DC" : "#404040";
-    const axisColor = dark ? "#5C6470" : "#C5CBD3";
-    const splitLineColor = dark ? "#2E333B" : "#ECEFF2";
+    const textColor = dark ? "#DDD6CB" : "#3A352E";
+    const axisColor = dark ? "#5C5347" : "#C7B299";
+    const splitLineColor = dark ? "#332E28" : "#ECE5D8";
     const heatColors = dark
-      ? ["#252930", "#0E4429", "#006D32", "#26A641", "#39D353"]
-      : ["#EBEDF0", "#C6E48B", "#7BC96F", "#239A3B", "#196127"];
+      ? ["#2A2621", "#4A3A2A", "#7A5836", "#A67748", "#D2A679"]
+      : ["#F2EDE2", "#E6D5BC", "#CFA982", "#A97849", "#7D532B"];
 
     // 1. Calendar Heatmap
     const calEl = document.getElementById("post-calendar");
@@ -524,8 +535,8 @@
           top: 32, left: 32, right: 16, bottom: 16,
           cellSize: ["auto", 15],
           range: range,
-          itemStyle: { borderWidth: 2, borderColor: dark ? "#252930" : "#FFFFFF" },
-          splitLine: { lineStyle: { color: dark ? "#3E4450" : "#E1E4E8", width: 1 } },
+          itemStyle: { borderWidth: 2, borderColor: dark ? "#221F1B" : "#FAF8F3" },
+          splitLine: { lineStyle: { color: dark ? "#4A4339" : "#DFD6C5", width: 1 } },
           yearLabel: { show: false },
           monthLabel: { nameMap: "cn", color: textColor },
           dayLabel: { nameMap: "cn", firstDay: 1, color: textColor },
@@ -546,16 +557,16 @@
           indicator: data.category_radar.indicator,
           radius: "66%",
           axisName: { color: textColor },
-          splitArea: { areaStyle: { color: dark ? ["rgba(255,255,255,0.03)", "rgba(255,255,255,0.01)"] : ["rgba(35,183,229,0.04)", "rgba(255,255,255,0.6)"] } },
+          splitArea: { areaStyle: { color: dark ? ["rgba(200,155,110,0.06)", "rgba(200,155,110,0.02)"] : ["rgba(140,98,57,0.06)", "rgba(255,254,250,0.6)"] } },
         },
         series: [{
           type: "radar",
           data: [{
             value: data.category_radar.series,
             name: "文章分类",
-            areaStyle: { color: "rgba(35, 183, 229, 0.3)" },
-            lineStyle: { color: "#23B7E5", width: 2 },
-            itemStyle: { color: "#23B7E5" },
+            areaStyle: { color: dark ? "rgba(200,155,110,0.32)" : "rgba(140,98,57,0.28)" },
+            lineStyle: { color: dark ? "#C89B6E" : "#8C6239", width: 2 },
+            itemStyle: { color: dark ? "#C89B6E" : "#8C6239" },
           }],
         }],
       });
@@ -587,12 +598,12 @@
           type: "line",
           smooth: true,
           data: data.post_chart.series,
-          lineStyle: { color: "#6772E5", width: 2.5 },
-          itemStyle: { color: "#6772E5" },
+          lineStyle: { color: dark ? "#7FA392" : "#4A6B5D", width: 2.5 },
+          itemStyle: { color: dark ? "#7FA392" : "#4A6B5D" },
           areaStyle: {
             color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-              { offset: 0, color: "rgba(103,114,229,0.35)" },
-              { offset: 1, color: "rgba(103,114,229,0.02)" },
+              { offset: 0, color: dark ? "rgba(127,163,146,0.35)" : "rgba(74,107,93,0.28)" },
+              { offset: 1, color: "rgba(74,107,93,0.02)" },
             ]),
           },
         }],
@@ -606,7 +617,7 @@
       const c = echarts.init(catsEl, theme);
       c.setOption({
         backgroundColor: bg,
-        color: data.categories_chart.color || ["#6772E5", "#FF9E0F", "#FA755A"],
+        color: ["#4A6B5D", "#8C6239", "#B87B3B"],
         tooltip: { trigger: "item", formatter: "{b}：{c} 篇 ({d}%)" },
         legend: { bottom: 0, textStyle: { color: textColor, fontSize: 12 } },
         series: [{
@@ -648,7 +659,7 @@
           data: data.tags_chart.series,
           itemStyle: {
             borderRadius: [4, 4, 0, 0],
-            color: (p) => ["#6772E5", "#23B7E5", "#27C24C", "#FF9E0F", "#FA755A", "#9B59B6", "#1ABC9C", "#3498DB", "#E74C3C", "#F39C12"][p.dataIndex % 10],
+            color: (p) => ["#8C6239", "#4A6B5D", "#A67C52", "#6B8073", "#B87B3B", "#7C6450", "#5C7667", "#9C7A5B", "#A64B41", "#8E8272"][p.dataIndex % 10],
           },
         }],
       });
@@ -804,14 +815,13 @@
       const j = Math.floor(Math.random() * (i + 1));
       [copy[i], copy[j]] = [copy[j], copy[i]];
     }
-    list.innerHTML = copy.slice(0, 5).map((p) => {
-      const initial = (p.title || "文").charAt(0);
-      const color = makeColor(p.title);
+    list.innerHTML = copy.slice(0, 5).map((p, idx) => {
+      const num = String(idx + 1).padStart(2, "0");
       return `<li>
-        <a href="${escapeHtml(p.url)}" class="widget-thumb" style="background:${color}">${escapeHtml(initial)}</a>
-        <div class="widget-post-body">
-          <a href="${escapeHtml(p.url)}" class="widget-post-title">${escapeHtml(p.title)}</a>
-          <div class="widget-post-meta">评论数：${p.comments_count || 0}</div>
+        <span class="rank-num">${num}</span>
+        <div class="rank-body">
+          <a href="${escapeHtml(p.url)}" class="rank-title">${escapeHtml(p.title)}</a>
+          <div class="rank-meta">${p.comments_count || 0} 条评论</div>
         </div>
       </li>`;
     }).join("");
@@ -1012,7 +1022,7 @@
           return;
         }
         const content = document.getElementById("post-content");
-        const title = document.querySelector(".article-title");
+        const title = document.querySelector(".essay-title, .article-title");
         if (!content) return;
         const text = ((title ? title.childNodes[0]?.textContent : "") + "。" + content.innerText).slice(0, 8000);
         const u = new SpeechSynthesisUtterance(text);
@@ -1033,7 +1043,7 @@
     if (readBtn) {
       readBtn.addEventListener("click", () => {
         const content = document.getElementById("post-content");
-        const title = document.querySelector(".article-title");
+        const title = document.querySelector(".essay-title, .article-title");
         if (!content) return;
         let overlay = document.getElementById("reading-mode-overlay");
         if (!overlay) {

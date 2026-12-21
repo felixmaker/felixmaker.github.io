@@ -1,23 +1,40 @@
-<article class="post-card">
-  <div>
-    <h2 class="post-card-title">
-      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-    </h2>
-    <p class="post-card-summary">{{ with .Params.summary }}{{ . }}{{ else }}{{ .Plain | truncate 120 }}{{ end }}</p>
+{{- $catSlug := "" -}}
+{{- $catName := "" -}}
+{{- with .Params.category -}}
+  {{- $catSlug = index . 0 -}}
+  {{- if eq $catSlug "tutorial" }}{{ $catName = "教程" }}
+  {{- else if eq $catSlug "pain" }}{{ $catName = "生活" }}
+  {{- else if eq $catSlug "note" }}{{ $catName = "记录" }}
+  {{- else }}{{ $catName = $catSlug }}{{ end -}}
+{{- end -}}
+<article class="journal-entry">
+  <div class="journal-eyebrow{{ if eq $catSlug "tutorial" }} is-sage{{ end }}">
+    {{- if $catName -}}
+    <a href="/category/{{ $catSlug }}/" class="journal-cat">{{ $catName }}</a>
+    <span class="eyebrow-dot">·</span>
+    {{- end -}}
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006 年 01 月 02 日" }}</time>
+    {{- if gt .WordCount 0 -}}
+    <span class="eyebrow-dot">·</span>
+    <span class="journal-words">{{ .WordCount }} 字</span>
+    {{- end -}}
   </div>
-  <div class="post-card-meta">
-    <a href="/author/1/">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      <span>{{ with .Params.author }}{{ . }}{{ else }}{{ site.Params.author }}{{ end }}</span>
-    </a>
-    <span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      {{ .Date.Format "2006 年 01 月 02 日" }}
-    </span>
-    <a href="{{ .RelPermalink }}#comments">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      {{- $cc := .Params.comments_count | default 0 -}}
-      <span>{{ if gt $cc 0 }}{{ $cc }} 条评论{{ else }}暂无评论{{ end }}</span>
-    </a>
+
+  <h2 class="journal-title">
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+  </h2>
+
+  <p class="journal-excerpt">{{ with .Params.summary }}{{ . }}{{ else }}{{ .Plain | truncate 165 }}{{ end }}</p>
+
+  <div class="journal-foot">
+    <div class="journal-meta-left">
+      <a href="/author/1/">{{ with .Params.author }}{{ . }}{{ else }}{{ site.Params.author }}{{ end }}</a>
+      <span class="eyebrow-dot">·</span>
+      <a href="{{ .RelPermalink }}#comments">
+        {{- $cc := .Params.comments_count | default 0 -}}
+        {{- if gt $cc 0 }}{{ $cc }} 条评论{{ else }}暂无评论{{ end -}}
+      </a>
+    </div>
+    <a href="{{ .RelPermalink }}" class="journal-readmore{{ if eq $catSlug "tutorial" }} is-sage{{ end }}">阅读全文 →</a>
   </div>
 </article>
