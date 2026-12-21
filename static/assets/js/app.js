@@ -161,6 +161,15 @@
       btn.classList.toggle("active", btn.dataset.darkChoice === s.darkMode);
     });
 
+    // Sync Giscus iframe theme
+    const giscusFrame = document.querySelector("iframe.giscus-frame");
+    if (giscusFrame && giscusFrame.contentWindow) {
+      giscusFrame.contentWindow.postMessage(
+        { giscus: { setConfig: { theme: dark ? "dark" : "light" } } },
+        "https://giscus.app"
+      );
+    }
+
     // Re-render ECharts if open
     const drawer = document.getElementById("stats-drawer");
     if (drawer && !drawer.classList.contains("hidden") && statsCache && window.echarts) {

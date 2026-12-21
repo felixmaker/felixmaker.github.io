@@ -33,9 +33,11 @@
         {{ $c.content_html | safeHTML }}
         {{- end -}}
       </div>
+      {{- if not site.Params.giscus.enabled }}
       <div class="comment-actions">
         <button type="button" class="reply-btn" data-reply-id="{{ $c.id }}" data-reply-author="{{ $c.author }}">回复</button>
       </div>
+      {{- end }}
     </div>
   </div>
   {{- with $c.children }}

@@ -9,7 +9,7 @@
   {{- else }}{{ $catName = $catSlug }}{{ end -}}
 {{- end -}}
 
-<article>
+<article data-source-path="{{ with .File }}content/{{ .Path }}{{ end }}" data-section="{{ .Section }}" data-post-title="{{ .Title }}">
   <header class="article-header-card">
     <h1 class="article-title">
       <span>{{ .Title }}</span>
@@ -23,6 +23,16 @@
         <button type="button" id="btn-read-mode" class="title-action-btn" title="阅读模式" aria-label="阅读模式">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
         </button>
+        <button type="button" id="btn-admin-edit-post" class="title-action-btn admin-only admin-action-pill" title="在线编辑本文" aria-label="在线编辑本文">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <span>编辑</span>
+        </button>
+        {{- if eq .Section "posts" }}
+        <button type="button" id="btn-admin-delete-post" class="title-action-btn admin-only admin-action-pill admin-danger" title="删除本文" aria-label="删除本文">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+          <span>删除</span>
+        </button>
+        {{- end }}
       </span>
     </h1>
     <ul class="article-meta">

@@ -126,23 +126,50 @@
         </div>
       </div>
 
-      <!-- Info / Quick Actions Dropdown -->
+      <!-- Admin Login / Info Dropdown -->
       <div class="popover-anchor">
-        <button type="button" class="header-icon-btn" data-popover-target="info-popover" title="站点信息" aria-label="站点信息">
+        <button type="button" id="admin-popover-btn" class="header-icon-btn" data-popover-target="info-popover" title="博主登录与管理" aria-label="博主登录与管理">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L21 2"/><path d="M16 7l3 3"/><path d="M19 4l2 2"/></svg>
+          <span id="admin-online-dot" class="admin-online-dot admin-only" aria-label="已登录"></span>
         </button>
         <div id="info-popover" class="header-popover hidden">
-          <div class="popover-head">
-            <span>GitHub Pages 静态托管</span>
+          <!-- Logged-out View -->
+          <div id="admin-login-view" class="guest-only">
+            <div class="popover-head">
+              <span>博主登录（GitHub Token）</span>
+            </div>
+            <form id="admin-login-form" class="admin-login-form">
+              <p class="admin-login-tip">使用具备 <code>Contents: Read &amp; write</code> 权限的 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Fine-grained Token</a> 登录，解锁在线发文、编辑文章、发说说、管理公告友链等功能。Token 仅保存在浏览器本地。</p>
+              <input id="admin-token-input" type="password" class="form-input" placeholder="粘贴 GitHub Token (github_pat_...)" autocomplete="off" required>
+              <button type="submit" id="admin-login-submit" class="btn-submit-comment" style="width:100%;margin-top:8px;">登录</button>
+            </form>
+            <ul class="quick-menu-list" style="border-top:1px solid var(--border-color);">
+              <li><a href="{{ site.Params.githubRepo }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>GitHub 仓库源码</span></a></li>
+              <li><a href="/search/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>全文搜索页面</span></a></li>
+              <li><a href="/feed/" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg><span>RSS 2.0 订阅</span></a></li>
+              <li><a href="/feed/atom/" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg><span>Atom 1.0 订阅</span></a></li>
+            </ul>
           </div>
-          <ul class="quick-menu-list">
-            <li><a href="{{ site.Params.githubRepo }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>GitHub 仓库源码</span></a></li>
-            <li><a href="{{ site.Params.githubRepo }}/new/main/content/posts" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><span>撰写新文章</span></a></li>
-            <li><a href="/search/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>全文搜索页面</span></a></li>
-            <li><a href="/feed/" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg><span>RSS 2.0 订阅</span></a></li>
-            <li><a href="/feed/atom/" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg><span>Atom 1.0 订阅</span></a></li>
-          </ul>
-          <div class="quick-menu-note">本站已完整迁移至 Hugo + GitHub Pages。新文章可通过提交 Markdown 文件自动构建发布。</div>
+
+          <!-- Logged-in Admin View -->
+          <div id="admin-logged-in-view" class="admin-only-block">
+            <div class="popover-head">
+              <span id="admin-user-label">已登录</span>
+              <span style="font-size:11px;color:var(--accent-success);font-weight:600;">● 管理模式</span>
+            </div>
+            <ul class="quick-menu-list">
+              <li><button type="button" id="btn-open-new-post" class="quick-menu-btn"><span>✍️</span><span>撰写新文章</span></button></li>
+              <li><button type="button" id="btn-open-new-cross" class="quick-menu-btn"><span>💬</span><span>发表时光机说说</span></button></li>
+              <li><button type="button" id="btn-open-site-meta" class="quick-menu-btn"><span>⚙️</span><span>公告与友链管理</span></button></li>
+              <li><a href="{{ site.Params.githubRepo }}/actions" target="_blank" rel="noopener"><span>🚀</span><span>查看部署进度</span></a></li>
+              <li><a href="{{ site.Params.githubRepo }}" target="_blank" rel="noopener"><span>📦</span><span>GitHub 仓库</span></a></li>
+              <li><a href="/feed/" target="_blank"><span>📡</span><span>RSS / Atom 订阅</span></a></li>
+            </ul>
+            <div class="quick-menu-note" style="display:flex;justify-content:space-between;align-items:center;">
+              <span>Token 仅存本地</span>
+              <button type="button" id="btn-admin-logout" class="btn-reset-settings">退出登录</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -307,6 +334,16 @@
   </div>
 </div>
 
+<script>
+  window.__FELIX_REPO__ = {
+    owner: {{ site.Params.githubOwner | default "felixmaker" }},
+    repo: {{ site.Params.githubRepoName | default "felixmaker.github.io" }},
+    branch: {{ site.Params.githubBranch | default "main" }},
+    author: {{ site.Params.author | default "小学生菲利克斯" }},
+    avatar: {{ site.Params.avatar | default "/images/avatar.png" }}
+  };
+</script>
 <script src="/assets/js/app.js?v=1"></script>
+<script src="/assets/js/admin.js?v=1"></script>
 </body>
 </html>

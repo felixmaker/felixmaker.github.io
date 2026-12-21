@@ -1,70 +1,80 @@
 {{- $comments := index site.Data.comments.by_url .RelPermalink -}}
 {{- $count := .Params.comments_count | default 0 -}}
 <section id="comments" class="comments-card">
-  <h3 class="comments-title">{{ if gt $count 0 }}{{ $count }} 条评论{{ else }}暂无评论，来抢沙发吧~{{ end }}</h3>
-
-  <ol id="comments-list" class="comment-list">
-    {{- with $comments }}
-      {{- range . }}
+  {{- if site.Params.giscus.enabled }}
+    {{- if $comments }}
+    <h3 class="comments-title">历史评论（{{ $count }} 条）</h3>
+    <ol id="comments-list" class="comment-list">
+      {{- range $comments }}
         {{ partial "comment-item.html" . }}
       {{- end }}
+    </ol>
+    <div id="giscus-container" class="giscus-wrap" style="margin-top:24px;padding-top:20px;border-top:1px dashed var(--border-color);">
+    {{- else }}
+    <div id="giscus-container" class="giscus-wrap">
     {{- end }}
-  </ol>
+      <h3 class="comments-title" style="margin-bottom:12px;">实时评论</h3>
+      <script src="https://giscus.app/client.js"
+        data-repo="{{ site.Params.giscus.repo }}"
+        data-repo-id="{{ site.Params.giscus.repoId }}"
+        data-category="{{ site.Params.giscus.category }}"
+        data-category-id="{{ site.Params.giscus.categoryId }}"
+        data-mapping="{{ site.Params.giscus.mapping | default "pathname" }}"
+        data-strict="{{ site.Params.giscus.strict | default "0" }}"
+        data-reactions-enabled="{{ site.Params.giscus.reactionsEnabled | default "1" }}"
+        data-emit-metadata="{{ site.Params.giscus.emitMetadata | default "0" }}"
+        data-input-position="{{ site.Params.giscus.inputPosition | default "top" }}"
+        data-theme="preferred_color_scheme"
+        data-lang="{{ site.Params.giscus.lang | default "zh-CN" }}"
+        crossorigin="anonymous"
+        async>
+      </script>
+    </div>
+  {{- else }}
+    <h3 class="comments-title">{{ if gt $count 0 }}{{ $count }} 条评论{{ else }}暂无评论，来抢沙发吧~{{ end }}</h3>
 
-  {{- if site.Params.giscus.enabled }}
-  <div style="margin-top:20px;padding-top:16px;border-top:1px dashed var(--border-color);">
-    <h4 style="margin:0 0 10px;font-size:15px;color:var(--text-title);">GitHub Discussions 实时评论</h4>
-    <script src="https://giscus.app/client.js"
-      data-repo="{{ site.Params.giscus.repo }}"
-      data-repo-id="{{ site.Params.giscus.repoId }}"
-      data-category="{{ site.Params.giscus.category }}"
-      data-category-id="{{ site.Params.giscus.categoryId }}"
-      data-mapping="{{ site.Params.giscus.mapping | default "pathname" }}"
-      data-strict="{{ site.Params.giscus.strict | default "0" }}"
-      data-reactions-enabled="{{ site.Params.giscus.reactionsEnabled | default "1" }}"
-      data-emit-metadata="{{ site.Params.giscus.emitMetadata | default "0" }}"
-      data-input-position="{{ site.Params.giscus.inputPosition | default "top" }}"
-      data-theme="preferred_color_scheme"
-      data-lang="{{ site.Params.giscus.lang | default "zh-CN" }}"
-      crossorigin="anonymous"
-      async>
-    </script>
-  </div>
-  {{- end }}
+    <ol id="comments-list" class="comment-list">
+      {{- with $comments }}
+        {{- range . }}
+          {{ partial "comment-item.html" . }}
+        {{- end }}
+      {{- end }}
+    </ol>
 
-  <div class="comment-form-wrap">
-    <h4 class="comment-form-title">
-      <span id="reply-target-label">发表评论</span>
-      <button type="button" id="cancel-reply-btn" class="cancel-reply-btn hidden">取消回复</button>
-    </h4>
-    <p class="comment-form-note">当前为 GitHub Pages 静态托管模式：历史评论已完整保留；新发表的评论将保存在当前浏览器本地。如需全站实时互动评论，可在 <code>hugo.yaml</code> 中开启 Giscus。</p>
-    <form id="local-comment-form" data-post-url="{{ .RelPermalink }}">
-      <input type="hidden" id="comment-parent-id" value="">
-      <textarea id="comment-textarea" class="form-textarea" placeholder="说点什么吧……" required></textarea>
-      <div class="composer-toolbar">
-        <div>
-          <button type="button" id="emoji-toggle-btn" class="emoji-toggle-btn">😊 表情</button>
-          <div id="emoji-picker" class="emoji-picker hidden"></div>
-        </div>
-      </div>
-      <div class="form-row-3">
-        <div class="form-field">
-          <label for="comment-author">名称 *</label>
-          <div class="input-with-btn">
-            <input id="comment-author" class="form-input" type="text" placeholder="昵称" required>
-            <button type="button" id="random-nick-btn" class="dice-btn" title="随机昵称">🎲</button>
+    <div class="comment-form-wrap">
+      <h4 class="comment-form-title">
+        <span id="reply-target-label">发表评论</span>
+        <button type="button" id="cancel-reply-btn" class="cancel-reply-btn hidden">取消回复</button>
+      </h4>
+      <p class="comment-form-note">当前为 GitHub Pages 静态托管模式：历史评论已完整保留；新发表的评论将保存在当前浏览器本地。如需全站实时互动评论，可在 <code>hugo.yaml</code> 中开启 Giscus。</p>
+      <form id="local-comment-form" data-post-url="{{ .RelPermalink }}">
+        <input type="hidden" id="comment-parent-id" value="">
+        <textarea id="comment-textarea" class="form-textarea" placeholder="说点什么吧……" required></textarea>
+        <div class="composer-toolbar">
+          <div>
+            <button type="button" id="emoji-toggle-btn" class="emoji-toggle-btn">😊 表情</button>
+            <div id="emoji-picker" class="emoji-picker hidden"></div>
           </div>
         </div>
-        <div class="form-field">
-          <label for="comment-email">邮箱 *</label>
-          <input id="comment-email" class="form-input" type="email" placeholder="example@mail.com" required>
+        <div class="form-row-3">
+          <div class="form-field">
+            <label for="comment-author">名称 *</label>
+            <div class="input-with-btn">
+              <input id="comment-author" class="form-input" type="text" placeholder="昵称" required>
+              <button type="button" id="random-nick-btn" class="dice-btn" title="随机昵称">🎲</button>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="comment-email">邮箱 *</label>
+            <input id="comment-email" class="form-input" type="email" placeholder="example@mail.com" required>
+          </div>
+          <div class="form-field">
+            <label for="comment-url">地址</label>
+            <input id="comment-url" class="form-input" type="url" placeholder="https://">
+          </div>
         </div>
-        <div class="form-field">
-          <label for="comment-url">地址</label>
-          <input id="comment-url" class="form-input" type="url" placeholder="https://">
-        </div>
-      </div>
-      <button type="submit" class="btn-submit-comment">发表评论</button>
-    </form>
-  </div>
+        <button type="submit" class="btn-submit-comment">发表评论</button>
+      </form>
+    </div>
+  {{- end }}
 </section>
