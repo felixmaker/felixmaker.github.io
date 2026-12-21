@@ -97,9 +97,9 @@ params:
   giscus:
     enabled: false
     repo: "felixmaker/felixmaker.github.io"
-    repoId: ""
+    repoId: "R_kgDOLK3UfA"
     category: "Announcements"
-    categoryId: ""
+    categoryId: "DIC_kwDOLK3UfM4DN3F7"
     mapping: "pathname"
     strict: "0"
     reactionsEnabled: "1"
