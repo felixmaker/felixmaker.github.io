@@ -29,7 +29,7 @@
     })();
   </script>
   <link id="hljs-theme" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github.min.css">
-  <link rel="stylesheet" href="/assets/css/style.css?v=1">
+  <link rel="stylesheet" href="/assets/css/style.css?v=2">
   {{- if .Params.math }}
   <script>
     window.MathJax = {
@@ -118,7 +118,8 @@
           <ul class="tm-mini-list">
             {{- range $latestCross }}
             <li>
-              <div class="tm-mini-text">{{ .raw_text | truncate 85 }}</div>
+              {{- $cleanMini := replaceRE `<img[^>]*>` " [图片]" .raw_text | plainify | strings.TrimSpace -}}
+              <div class="tm-mini-text">{{ $cleanMini | truncate 85 }}</div>
               <div class="tm-mini-time">{{ .date }}</div>
             </li>
             {{- end }}

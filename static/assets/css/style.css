@@ -1,89 +1,101 @@
-/* Felix 668 — Clean Static Theme Stylesheet */
+/* Felix 668 — Warm Paper Literary Theme (Style 3) */
 :root {
-  --bg-outer: #EFEFEF;
-  --bg-surface: #FFFFFF;
-  --bg-subtle: #F7F8FA;
-  --bg-hover: #F2F4F7;
-  --bg-banner: #FFF8DC;
-  --border-banner: #F0E0A0;
-  --text-banner: #6B5B1E;
-  --text-primary: #404040;
-  --text-title: #212121;
-  --text-muted: #606060;
-  --text-light: #8C8C8C;
-  --border-color: #E8EAED;
-  --border-strong: #D5D8DC;
-  --link-color: #004c76;
-  --link-underline: #6a6a6a;
-  --accent-info: #23B7E5;
-  --accent-info-dark: #199EC7;
-  --accent-success: #27C24C;
-  --accent-danger: #F05050;
-  --accent-warm: #FF9E0F;
-  --accent-purple: #6772E5;
-  --pill-active-bg: #363F44;
-  --pill-active-text: #FFFFFF;
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.08);
-  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.14);
-  --code-bg: #F6F8FA;
-  --code-header-bg: #EAECEF;
-  --code-border: #E1E4E8;
-  --header-h: 54px;
+  --bg-outer: #FAF8F3;
+  --bg-surface: #FFFEFA;
+  --bg-subtle: #F5F1E8;
+  --bg-hover: #EFE9DC;
+  --bg-banner: #F8F1E1;
+  --border-banner: #E6D8BE;
+  --text-banner: #6E5230;
+  --text-primary: #3A352E;
+  --text-title: #2C2A25;
+  --text-muted: #6C655B;
+  --text-light: #8D8579;
+  --border-color: #E6E0D4;
+  --border-strong: #D6CEBE;
+  --link-color: #8C6239;
+  --link-underline: #C7B299;
+  --accent-info: #8C6239;
+  --accent-info-dark: #6F4C2B;
+  --accent-sage: #4A6B5D;
+  --accent-success: #4A6B5D;
+  --accent-danger: #A64B41;
+  --accent-warm: #B87B3B;
+  --accent-purple: #6F5F7B;
+  --pill-active-bg: #8C6239;
+  --pill-active-text: #FFFEFA;
+  --shadow-sm: 0 1px 4px rgba(60, 46, 30, 0.045);
+  --shadow-md: 0 6px 20px rgba(60, 46, 30, 0.075);
+  --shadow-lg: 0 14px 36px rgba(44, 34, 22, 0.12);
+  --code-bg: #F4F0E7;
+  --code-header-bg: #EAE4D7;
+  --code-border: #DDD5C5;
+  --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", Georgia, serif;
+  --header-h: 58px;
   --nav-h: 46px;
-  --sidebar-w: 220px;
-  --rightbar-w: 270px;
-  --container-max: 1170px;
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  --sidebar-w: 224px;
+  --rightbar-w: 274px;
+  --container-max: 1180px;
+  --radius-sm: 5px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
   --radius-pill: 9999px;
-  --article-font-size: 16px;
-  --transition: 0.2s ease;
+  --article-font-size: 16.5px;
+  --transition: 0.22s ease;
 }
 
 html.dark {
-  --bg-outer: #141619;
-  --bg-surface: #1E2126;
-  --bg-subtle: #252930;
-  --bg-hover: #2C313A;
-  --bg-banner: #2E2A1B;
-  --border-banner: #4A4123;
-  --text-banner: #E6D38A;
-  --text-primary: #D4D7DC;
-  --text-title: #F0F2F5;
-  --text-muted: #9DA3AE;
-  --text-light: #767D8A;
-  --border-color: #2E333B;
-  --border-strong: #3E4450;
-  --link-color: #63B3ED;
-  --link-underline: #4A647A;
-  --pill-active-bg: #23B7E5;
-  --pill-active-text: #FFFFFF;
-  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.38);
-  --shadow-lg: 0 12px 36px rgba(0, 0, 0, 0.52);
-  --code-bg: #161B22;
-  --code-header-bg: #21262D;
-  --code-border: #30363D;
+  --bg-outer: #1A1815;
+  --bg-surface: #23201C;
+  --bg-subtle: #2B2722;
+  --bg-hover: #342F29;
+  --bg-banner: #2F281E;
+  --border-banner: #4A3E2D;
+  --text-banner: #DFC7A2;
+  --text-primary: #DDD6CB;
+  --text-title: #F3EEE6;
+  --text-muted: #A99F91;
+  --text-light: #83796B;
+  --border-color: #36312A;
+  --border-strong: #4A4339;
+  --link-color: #D2A679;
+  --link-underline: #7D6246;
+  --accent-info: #C89B6E;
+  --accent-info-dark: #B08357;
+  --accent-sage: #7FA392;
+  --accent-success: #7FA392;
+  --accent-danger: #CF6F64;
+  --pill-active-bg: #C89B6E;
+  --pill-active-text: #1A1815;
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5);
+  --code-bg: #1E1B18;
+  --code-header-bg: #292520;
+  --code-border: #3B352E;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
-  background: var(--bg-outer);
+  background-color: var(--bg-outer);
+  background-image: radial-gradient(rgba(140, 98, 57, 0.055) 1px, transparent 0);
+  background-size: 24px 24px;
   font-size: 16px;
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
 }
+html.dark {
+  background-image: radial-gradient(rgba(200, 155, 110, 0.05) 1px, transparent 0);
+}
 
 body {
   margin: 0;
-  background: var(--bg-outer);
+  background: transparent;
   color: var(--text-primary);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
   font-size: 16px;
-  line-height: 1.75;
+  line-height: 1.8;
   min-height: 100vh;
 }
 
@@ -2660,4 +2672,247 @@ body.is-admin .guest-only { display: none !important; }
 @media (max-width: 768px) {
   .admin-grid-2 { grid-template-columns: 1fr; }
   .admin-friend-row { grid-template-columns: 1fr; }
+}
+
+/* ---------- Warm Paper Literary Refinements (Style 3) ---------- */
+.app-shell,
+.workspace-row {
+  background: transparent;
+}
+body.container-box .app-shell {
+  box-shadow: 0 0 36px rgba(60, 46, 30, 0.06);
+  background: var(--bg-outer);
+}
+
+.site-header {
+  background: rgba(255, 254, 250, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: none;
+}
+html.dark .site-header {
+  background: rgba(35, 32, 28, 0.9);
+}
+
+.brand-link {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+body.aside-dock .site-nav {
+  background: rgba(255, 254, 250, 0.88);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border-color);
+}
+html.dark body.aside-dock .site-nav {
+  background: rgba(35, 32, 28, 0.88);
+}
+
+.page-header-box {
+  padding: 24px 28px;
+  border-left: 3px solid var(--accent-info);
+  box-shadow: var(--shadow-sm);
+}
+.page-header-box h1 {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.page-header-sub {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* Post Cards: Literary Editorial */
+.post-grid {
+  gap: 18px;
+}
+.post-card {
+  padding: 22px 24px 16px;
+  border-color: var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+.post-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+.post-card-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--accent-info);
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+.post-card-eyebrow.is-sage {
+  color: var(--accent-sage);
+}
+.post-card-eyebrow a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.post-card-eyebrow time {
+  color: var(--text-light);
+}
+.eyebrow-dot {
+  color: var(--border-strong);
+}
+.post-card-title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.45;
+  margin-bottom: 10px;
+}
+.post-card-summary {
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+.post-card-meta {
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--bg-subtle);
+}
+.post-card-meta-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.post-card-readmore {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--accent-info);
+  white-space: nowrap;
+}
+.post-card-readmore.is-sage {
+  color: var(--accent-sage);
+}
+.post-card-readmore:hover {
+  opacity: 0.8;
+}
+
+/* Article View: Serif Headings & Bookish Reading Rhythm */
+.article-header-card {
+  padding: 26px 30px 18px;
+}
+.article-title {
+  font-family: var(--font-serif);
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  line-height: 1.42;
+}
+.article-card {
+  padding: 32px 34px;
+}
+.entry-content {
+  line-height: 1.92;
+  letter-spacing: 0.01em;
+}
+.entry-content h1,
+.entry-content h2,
+.entry-content h3,
+.entry-content h4 {
+  font-family: var(--font-serif);
+  letter-spacing: 0.01em;
+}
+.entry-content blockquote {
+  border-left: 3px solid var(--accent-info);
+  background: var(--bg-subtle);
+  font-style: normal;
+  color: var(--text-muted);
+}
+
+/* Right Sidebar: Serene Time Machine Preview */
+.sidebar-card-title {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 13px 16px 10px;
+}
+.sidebar-more-link {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent-info);
+}
+.sidebar-more-link:hover {
+  opacity: 0.8;
+}
+.sidebar-tm-timeline {
+  margin: 12px 16px 14px 20px;
+  padding-left: 14px;
+  border-left: 2px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sidebar-tm-item {
+  position: relative;
+  display: block;
+}
+.sidebar-tm-item::before {
+  content: "";
+  position: absolute;
+  left: -19px;
+  top: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  border: 2px solid var(--accent-info);
+}
+.sidebar-tm-date {
+  font-size: 11.5px;
+  color: var(--accent-info);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.sidebar-tm-text {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+.sidebar-tm-item:hover .sidebar-tm-text {
+  color: var(--text-title);
+}
+
+.tag-pill {
+  background: var(--bg-outer);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+}
+.tag-pill:hover {
+  background: var(--accent-info);
+  border-color: var(--accent-info);
+  color: #FFFEFA;
+}
+
+.widget-thumb {
+  border-radius: var(--radius-sm);
+}
+
+.site-footer {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-color);
+  font-size: 12.5px;
+}
+
+@media (max-width: 768px) {
+  .article-header-card { padding: 20px 18px 14px; }
+  .article-card { padding: 20px 18px; }
+  .post-card { padding: 18px 18px 14px; }
 }

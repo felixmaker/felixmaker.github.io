@@ -1,23 +1,38 @@
+{{- $catSlug := "" -}}
+{{- $catName := "" -}}
+{{- with .Params.category -}}
+  {{- $catSlug = index . 0 -}}
+  {{- if eq $catSlug "tutorial" }}{{ $catName = "教程" }}
+  {{- else if eq $catSlug "pain" }}{{ $catName = "生活" }}
+  {{- else if eq $catSlug "note" }}{{ $catName = "记录" }}
+  {{- else }}{{ $catName = $catSlug }}{{ end -}}
+{{- end -}}
 <article class="post-card">
   <div>
+    <div class="post-card-eyebrow{{ if eq $catSlug "tutorial" }} is-sage{{ end }}">
+      {{- if $catName -}}
+      <a href="/category/{{ $catSlug }}/">{{ $catName }}</a>
+      <span class="eyebrow-dot">·</span>
+      {{- end -}}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006 年 01 月 02 日" }}</time>
+    </div>
     <h2 class="post-card-title">
       <a href="{{ .RelPermalink }}">{{ .Title }}</a>
     </h2>
-    <p class="post-card-summary">{{ with .Params.summary }}{{ . }}{{ else }}{{ .Plain | truncate 120 }}{{ end }}</p>
+    <p class="post-card-summary">{{ with .Params.summary }}{{ . }}{{ else }}{{ .Plain | truncate 135 }}{{ end }}</p>
   </div>
   <div class="post-card-meta">
-    <a href="/author/1/">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      <span>{{ with .Params.author }}{{ . }}{{ else }}{{ site.Params.author }}{{ end }}</span>
-    </a>
-    <span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      {{ .Date.Format "2006 年 01 月 02 日" }}
-    </span>
-    <a href="{{ .RelPermalink }}#comments">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      {{- $cc := .Params.comments_count | default 0 -}}
-      <span>{{ if gt $cc 0 }}{{ $cc }} 条评论{{ else }}暂无评论{{ end }}</span>
-    </a>
+    <div class="post-card-meta-left">
+      <a href="/author/1/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>{{ with .Params.author }}{{ . }}{{ else }}{{ site.Params.author }}{{ end }}</span>
+      </a>
+      <a href="{{ .RelPermalink }}#comments">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        {{- $cc := .Params.comments_count | default 0 -}}
+        <span>{{ if gt $cc 0 }}{{ $cc }} 条评论{{ else }}暂无评论{{ end }}</span>
+      </a>
+    </div>
+    <a href="{{ .RelPermalink }}" class="post-card-readmore{{ if eq $catSlug "tutorial" }} is-sage{{ end }}">阅读全文 →</a>
   </div>
 </article>
